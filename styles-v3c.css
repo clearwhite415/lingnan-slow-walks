@@ -1,0 +1,184 @@
+/* ============================================================
+   V3c：JS 組件層
+   膠片條 / 視差 / 磁吸 / 揭示降級
+   只寫新組件，沿用 styles.css 既有 tokens
+   ============================================================ */
+
+/* ---------- 路線膠片條 ---------- */
+.filmstrip-sec{
+  margin-top:var(--sp-9);
+  padding-top:var(--sp-6);
+  border-top:1px solid rgba(242,237,228,.14);
+}
+.filmstrip-head{
+  display:flex;
+  align-items:baseline;
+  gap:var(--sp-4);
+  padding-bottom:var(--sp-3);
+}
+.filmstrip-title{
+  flex:1 1 auto;
+  font-family:var(--font-display);
+  font-size:var(--fs-h3);
+  line-height:1.35;
+  letter-spacing:-.006em;
+  color:var(--bone-100);
+}
+.film-folio{ flex:0 0 auto; }
+.filmstrip-hint{
+  font-family:var(--font-ui);
+  font-size:var(--fs-micro);
+  line-height:1.7;
+  letter-spacing:.04em;
+  color:var(--bone-500);
+  margin-bottom:var(--sp-4);
+}
+.filmstrip{
+  position:relative;
+  display:flex;
+  gap:var(--sp-5);
+  overflow-x:auto;
+  overflow-y:hidden;
+  scroll-snap-type:x mandatory;
+  padding-bottom:var(--sp-5);
+  scrollbar-width:thin;
+  scrollbar-color:rgba(242,237,228,.20) transparent;
+  -webkit-overflow-scrolling:touch;
+}
+.filmstrip::-webkit-scrollbar{ height:6px; }
+.filmstrip::-webkit-scrollbar-track{ background:rgba(242,237,228,.04); }
+.filmstrip::-webkit-scrollbar-thumb{ background:rgba(242,237,228,.20); }
+
+.film-cell{
+  flex:0 0 auto;
+  width:min(72vw, 620px);
+  scroll-snap-align:start;
+  display:grid;
+  grid-template-columns:1fr;
+  border:1px solid rgba(242,237,228,.14);
+  border-radius:var(--r-2);
+  background:var(--ink-800);
+  overflow:hidden;
+  cursor:pointer;
+  text-align:left;
+  transition:border-color var(--dur-2) var(--ease-out);
+}
+.film-cell:hover{ border-color:rgba(242,237,228,.30); }
+.film-cell.is-on{
+  border-color:var(--amber-300);
+  box-shadow:inset 2px 0 0 var(--amber-300);
+}
+
+.film-media{
+  position:relative;
+  aspect-ratio:16/10;
+  overflow:hidden;
+  background:var(--ink-700);
+}
+.film-media img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:contrast(1.04) saturate(.92) brightness(.95);
+}
+.film-media::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(180deg, rgba(6,9,15,0) 46%, rgba(6,9,15,.66) 100%);
+}
+.film-num{
+  position:absolute;
+  left:14px;
+  bottom:10px;
+  z-index:2;
+  font-size:clamp(2.4rem, 1.7rem + 2.2vw, 3.6rem);
+  line-height:.82;
+  -webkit-text-stroke:1px rgba(242,237,228,.44);
+  color:transparent;
+  pointer-events:none;
+}
+.film-figcap{
+  position:absolute;
+  right:14px;
+  bottom:14px;
+  z-index:2;
+  margin:0;
+  max-width:58%;
+  text-align:right;
+  color:rgba(242,237,228,.66);
+}
+.film-figcap b{ color:var(--amber-300); }
+
+.film-body{
+  padding:var(--sp-5) var(--sp-5) var(--sp-6);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.film-title{
+  font-family:var(--font-display);
+  font-size:var(--fs-h3);
+  line-height:1.4;
+  color:var(--bone-100);
+}
+.film-cell.is-on .film-title{ color:var(--amber-300); }
+.film-meta{ display:flex; gap:var(--sp-3); flex-wrap:wrap; }
+.film-desc{
+  font-family:var(--font-body);
+  font-size:var(--fs-small);
+  line-height:1.8;
+  color:var(--bone-400);
+}
+
+.film-progress{
+  position:relative;
+  height:1px;
+  margin-top:var(--sp-5);
+  background:rgba(242,237,228,.14);
+}
+.film-progress i{
+  position:absolute;
+  left:0;
+  top:0;
+  height:1px;
+  width:0;
+  background:var(--amber-300);
+  transition:width .45s var(--ease-lux);
+}
+
+@media (min-width: 900px){
+  .film-cell{
+    grid-template-columns:.92fr 1.08fr;
+    align-items:stretch;
+  }
+  .film-media{
+    aspect-ratio:4/5;
+    align-self:start;
+    height:100%;
+  }
+  .film-body{ justify-content:center; }
+}
+@media (max-width: 899px){
+  .film-cell{ width:86vw; }
+  .film-body{ padding:var(--sp-4) var(--sp-4) var(--sp-5); }
+}
+
+/* ---------- 視差所需 ---------- */
+.mood-media{ will-change:transform; }
+.post-media{ overflow:hidden; }
+
+/* ---------- 無腳本 / 減少動效降級 ---------- */
+.no-js .reveal-line,
+.no-js .reveal-mask{
+  opacity:1;
+  transform:none;
+  clip-path:none;
+}
+@media (prefers-reduced-motion: reduce){
+  .film-cell,
+  .film-progress i{ transition:none; }
+  .mood-media,
+  .post-media img{ transform:none !important; }
+}
