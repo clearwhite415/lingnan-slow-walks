@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK" data-lang="zh" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>嶺南慢行 · Lingnan Slow Walks — 給嶺大學生的反套路找飯搭子與散步地圖</title>
+<meta name="description" content="不給你最快的那條路，給你路上最好的那半小時。">
+<script>document.documentElement.classList.remove("no-js");</script>
+<style>
+/* V4 新章節：主視覺由 styles-journal.css 負責（寫喺 stylesheet link 之前，
+   同特異性時以主樣式表為準）。呢度只補主樣式表未覆蓋嘅細節。 */
+.cc-note{margin:var(--sp-4,16px) 0 0;font-size:.75rem;color:var(--muted,#7C776C)}
+.dp-sum{margin:var(--sp-4,16px) 0 0;font-size:.75rem;letter-spacing:.08em;color:var(--muted,#7C776C)}
+.dp-open li .dp-shop-btn{font:inherit;font-family:var(--font-ui,#sans-serif);font-size:var(--fs-small,.875rem);
+  color:var(--ink-2,#4A4F57);background:none;border:0;padding:0;text-align:left;cursor:pointer;
+  text-decoration:underline;text-decoration-color:var(--rule-2,rgba(35,38,43,.26));
+  text-underline-offset:3px}
+.dp-open li .dp-shop-btn:hover{color:var(--ink,#23262B)}
+.dp-open li .dp-none{color:var(--muted,#7C776C)}
+.shop-count{margin:var(--sp-3,12px) 0 var(--sp-5,20px);font-size:.75rem;color:var(--muted,#7C776C)}
+.shop-filters .sf-group{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.shop-filters .sf-row{display:flex;gap:8px;flex-wrap:wrap}
+.shop-name,.on-name{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.shop-name:hover,.on-name:hover{color:var(--vermilion,#B4553F)}
+.shop-empty,.on-empty{margin:0;color:var(--muted,#7C776C)}
+.mn-item i{font-style:normal;display:inline}
+.mn-item b .mn-cur{font-size:.5em;vertical-align:.35em;margin-right:.15em;color:var(--muted,#7C776C)}
+.mn-legend .mn-swatch.s1{background:#B4553F}
+.mn-legend .mn-swatch.s2{background:#C08A3E}
+.mn-legend .mn-swatch.s3{background:#7C9B6E}
+.mn-legend .mn-swatch.s4{background:#8FA6AE}
+.mn-legend .mn-swatch.s5{background:#A6A08C}
+.mn-rates{margin:var(--sp-3,12px) 0 0;font-size:.75rem;color:var(--muted,#7C776C)}
+@media (max-width:760px){
+  .shop-filters .sf-group{width:100%}
+}
+</style>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles-v3.css">
+<link rel="stylesheet" href="styles-v3b.css">
+<link rel="stylesheet" href="styles-v3c.css">
+<link rel="stylesheet" href="styles-journal.css">
+<link rel="stylesheet" href="styles-card.css">
+</head>
+<body>
+
+<svg class="grain-svg" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" seed="7" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.5"/></feComponentTransfer>
+    </filter>
+    <filter id="paper" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02 0.35" octaves="2" seed="3"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect class="grain-a" x="0" y="0" width="100%" height="100%" fill="#808080" filter="url(#grain)"/>
+  <g class="paper-b"><rect x="0" y="0" width="100%" height="100%" fill="#808080" filter="url(#paper)"/></g>
+</svg>
+
+<!-- 手繪貼紙符號庫 + 橡皮章毛邊濾鏡（全內聯，零外部請求） -->
+<svg class="sticker-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;left:-9999px">
+  <defs>
+    <filter id="rough" x="-25%" y="-25%" width="150%" height="150%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="4" seed="11" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="rough-soft" x="-25%" y="-25%" width="150%" height="150%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="5" result="n2"/>
+      <feDisplacementMap in="SourceGraphic" in2="n2" scale="2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <symbol id="st-mountain" viewBox="0 0 48 48">
+      <path d="M3 38 L13.5 17.5 L21 28.5 L28.5 19 L45 38" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M10.5 23.5 L13.5 26.5 L16.5 22.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M2.5 39.6 C 13 40.7, 33 38.3, 45.5 39.7" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="st-cat" viewBox="0 0 48 48">
+      <path d="M13.2 18.6 L10.6 8.6 L18.6 13.4 M34.6 14.2 L38.8 8 L39.4 18.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M13 21 C 13 14, 20 11.5, 24 11.5 C 28 11.5, 36 14, 36 22 C 36 31, 30.5 36.5, 24 36.5 C 17.5 36.5, 13 29.5, 13 21 Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M19.2 23.4 L20.8 23.4 M27.6 23.4 L29.2 23.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+      <path d="M21.8 28.6 Q24 30.2 26.2 28.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M12 26 L4.6 24.4 M12 29 L5 30.2 M36 26 L43.2 24.4 M36 29 L43 30.6" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="st-star" viewBox="0 0 48 48">
+      <path d="M24 5.6 L28.6 17.8 L41.4 18.6 L31.2 26.6 L34.4 39.2 L24 31.6 L13.6 39.2 L16.8 26.6 L6.6 18.6 L19.4 17.8 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M13 13.5 C 17 9.5, 31 9.5, 35 13.5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity=".5"/>
+    </symbol>
+
+    <symbol id="st-arrow" viewBox="0 0 48 48">
+      <path d="M7 39.5 C 14 34, 22 26, 29.5 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M20.4 15.6 L31.6 10.4 L27.2 21.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+
+    <symbol id="st-coffee" viewBox="0 0 48 48">
+      <path d="M11 19 L36 19 L34.2 36 C 33.8 38, 31 39, 23 39 C 15 39, 12.4 38, 12 36 Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M36 22 C 41 22, 42.6 25, 41 28 C 39.8 30.6, 37 31, 35 30.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M6 41.6 C 14 40.4, 34 42.8, 42 41.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M18 14 C 16.4 11.6, 19.6 10, 18 7.4 M26 14 C 24.4 11.6, 27.6 10, 26 7.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="st-train" viewBox="0 0 48 48">
+      <path d="M13 8.5 L35 8.5 L35 30.5 C 35 33.4, 32 35, 24 35 C 16 35, 13 33.4, 13 30.5 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M13 18.4 L35 18.4 M24 8.5 L24 35" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M16.6 12.8 L20.8 12.8 M27.2 12.8 L31.4 12.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M9 41.4 C 13 36.6, 15 35.4, 18 35.4 M39 41.4 C 35 36.6, 33 35.4, 30 35.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+      <circle cx="24" cy="35.2" r="1.5" fill="currentColor"/>
+    </symbol>
+
+    <symbol id="st-leaf" viewBox="0 0 48 48">
+      <path d="M9 39 C 8 26, 17 10, 39 8 C 41 26, 30 40, 9 39 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M9 39 C 17 30, 26 21, 39 8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M17 30 L16 22.4 M24 24 L25 16.4 M30 18.6 L33 12.4" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+    </symbol>
+
+    <symbol id="st-sun" viewBox="0 0 48 48">
+      <path d="M24 13.6 C 29.6 13.6, 34.4 18.4, 34.4 24 C 34.4 29.6, 29.6 34.4, 24 34.4 C 18.4 34.4, 13.6 29.6, 13.6 24 C 13.6 18.4, 18.4 13.6, 24 13.6 Z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M24 4 L24 8.6 M24 39.4 L24 44 M4 24 L8.6 24 M39.4 24 L44 24 M9.8 9.8 L12.9 12.9 M35.1 35.1 L38.2 38.2 M38.2 9.8 L35.1 12.9 M12.9 35.1 L9.8 38.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#mood" data-i18n="ui.skip">跳到內容</a>
+
+<header class="topbar" id="top">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top">
+      <svg class="seal" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+        <rect x="0.7" y="0.7" width="10.6" height="10.6" fill="none" stroke="var(--lu-red-500)" stroke-width="1.3"/>
+        <path d="M3.4 3.4 L8.6 8.6 M8.6 3.4 L3.4 8.6" stroke="var(--lu-red-500)" stroke-width="1.1" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-name" data-i18n="brand.name">嶺南慢行</span>
+    </a>
+    <nav class="topnav" data-i18n-attr="aria-label:ui.nav_main">
+      <a href="#route" data-i18n="ui.nav_map">路線</a>
+      <a href="#footer" data-i18n="ui.nav_about">這個網站</a>
+    </nav>
+    <div class="topbar-right">
+      <span class="badge" id="badge"></span>
+      <button class="lang-toggle" type="button" id="langToggle" data-i18n="ui.lang_name">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="mood" id="mood">
+    <div class="mood-media" aria-hidden="true"></div>
+    <div class="mood-inner">
+      <div class="wrap">
+        <p class="folio hero-folio" data-i18n="ui.hero_folio">嶺南慢行 · 屯門 · 2026</p>
+        <h1 class="claim" data-i18n="brand.claim">不給你最快的那條路，給你路上最好的那半小時。</h1>
+        <div class="planner" id="planner">
+          <div class="planner-row">
+            <span class="micro" id="timeLabel" data-i18n="ui.time_label">而家幾點出門</span>
+            <div class="chip-row" id="timeSlots" role="group" aria-labelledby="timeLabel"></div>
+          </div>
+          <div class="planner-row">
+            <span class="micro" id="budgetLabel" data-i18n="ui.budget_label">今日食幾多</span>
+            <div class="chip-row" id="budgetRow" role="group" aria-labelledby="budgetLabel"></div>
+          </div>
+          <p class="planner-note" id="plannerNote" data-i18n="ui.afford_note">超咗預算嘅地方會淡咗</p>
+        </div>
+        <div class="mood-grid" id="moodGrid"></div>
+        <p class="mood-note" data-i18n="platformExplainer.demo">本頁面所有金額為演示估算，實際價格以店鋪為準；請在詳情頁提交你實付的價錢來校準。</p>
+      </div>
+    </div>
+    <p class="sr-only" id="liveRegion" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="route" id="route">
+    <div class="wrap">
+      <div class="chapter reveal">
+        <span class="mega" aria-hidden="true">02</span>
+        <div>
+          <div class="ch-title-row">
+            <h2 class="chapter-title" data-i18n="ui.ch_route">看風景導航</h2>
+            <span class="sticker st-1" aria-hidden="true" title="山"><svg viewBox="0 0 48 48" focusable="false"><use href="#st-mountain"/></svg></span>
+          </div>
+          <p class="chapter-sub" data-i18n="ui.ch_route_sub">唔係最快嗰條。係你行得完、路上有嘢睇嗰條。</p>
+        </div>
+        <span class="vmark" aria-hidden="true">ROUTE</span>
+      </div>
+      <div class="route-head" id="routeHead">
+        <span class="micro" data-i18n="ui.micro_route">路線</span>
+        <h2 class="route-title" id="routeTitle" tabindex="-1"></h2>
+        <p class="route-lead dropcap" id="routeLead"></p>
+        <p class="why" id="routeWhy"></p>
+        <div class="metrics" id="routeMetrics"></div>
+        <button class="link-btn" type="button" id="changeMood" data-i18n="ui.change_mood">換一個心情</button>
+        <button class="btn card-make" type="button" id="makeCardBtn" data-i18n="ui.card_make">做一張卡</button>
+      </div>
+
+      <div class="route-grid">
+        <div class="map-col">
+          <div class="map-frame corner-marks" id="mapFrame">
+            <svg class="map" id="map" viewBox="0 0 1000 700" role="group" aria-labelledby="mapTitle" preserveAspectRatio="xMidYMid meet">
+              <title id="mapTitle"></title>
+              <defs>
+                <filter id="hand" x="-8%" y="-8%" width="116%" height="116%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.021" numOctaves="2" seed="11" result="hn"/>
+                  <feDisplacementMap in="SourceGraphic" in2="hn" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+                </filter>
+              </defs>
+              <g id="mapView">
+                <rect class="m-ground" x="0" y="0" width="1000" height="700"/>
+                <g id="mapGround"></g>
+                <g id="mapRoads" filter="url(#hand)"></g>
+                <g id="mapRoute"></g>
+                <g id="mapRoll"></g>
+                <g id="mapPois"></g>
+                <g id="mapMine"></g>
+                <g id="mapEggs"></g>
+              </g>
+              <rect class="m-grain" x="0" y="0" width="1000" height="700" filter="url(#grain)" opacity="0.08"/>
+            </svg>
+            <div class="map-loading" id="mapLoading" hidden>
+              <p class="micro" data-i18n="ui.laying_map">正在鋪開地圖…</p>
+            </div>
+            <p class="map-note" data-i18n="ui.map_label">手繪示意地圖 · 非實測</p>
+            <div class="egg-hint" id="eggHint" hidden></div>
+            <div class="egg-counter" id="eggCounter"></div>
+          </div>
+          <div class="roll-banner" id="rollBanner" hidden></div>
+          <div class="map-tools">
+            <button class="btn roll-btn" type="button" id="rollBtn" data-i18n="ui.roll">隨便行行</button>
+            <button class="btn" type="button" id="myRouteBtn" aria-expanded="false" aria-controls="myRoutePanel" data-i18n="ui.my_route">我嘅路</button>
+            <button class="link-btn" type="button" id="prevStop" data-i18n="ui.prev_stop">上一站</button>
+            <button class="link-btn" type="button" id="nextStop" data-i18n="ui.next_stop">下一站</button>
+            <button class="link-btn" type="button" id="resetView" data-i18n="ui.reset_view">重置視圖</button>
+          </div>
+        </div>
+        <div class="side-col">
+          <section class="place-card" id="placeCard" hidden aria-labelledby="placeCardTitle"></section>
+          <section class="my-route" id="myRoutePanel" hidden aria-labelledby="myRouteTitle">
+            <div class="mr-head">
+              <span class="micro" id="myRouteTitle" data-i18n="ui.my_route">我嘅路</span>
+              <button class="link-btn" type="button" id="clearRoute" data-i18n="ui.clear_route">清空</button>
+            </div>
+            <ol class="mr-list" id="myRouteList"></ol>
+            <div class="mr-totals" id="myRouteTotals"></div>
+          </section>
+          <ol class="stops" id="stops"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <section class="cardchapter" id="cardchapter" aria-labelledby="ccTitle">
+      <div class="wrap">
+        <div class="chapter reveal">
+          <span class="mega" aria-hidden="true">03</span>
+          <div>
+            <div class="ch-title-row">
+              <h2 class="chapter-title" id="ccTitle" data-i18n="ui.cardchapter_title">同行卡</h2>
+              <span class="sticker st-2" aria-hidden="true" title="箭嘴"><svg viewBox="0 0 48 48" focusable="false"><use href="#st-arrow"/></svg></span>
+            </div>
+            <p class="chapter-sub" data-i18n="ui.cardchapter_sub">一張卡，一個人，一個時間。撕開，交畀佢。</p>
+          </div>
+          <span class="vmark" aria-hidden="true">CARD</span>
+        </div>
+        <div class="cc-inner">
+          <p class="cc-text" data-i18n="ui.cardchapter_body">上面揀好嘅路線、時段、人數、預算同落腳店，會印成一張票。印好之後撕開：上半張交畀同路嘅人，下半張係你自己嘅記錄。票上冇人氣分數，亦冇廣告位。</p>
+          <button class="btn card-make primary" type="button" id="cardChapterBtn" data-i18n="ui.card_make">做一張卡</button>
+        </div>
+        <p class="cc-note" data-i18n="ui.cardchapter_note">要先揀一個心情，路線先畫得出嚟。</p>
+      </div>
+    </section>
+
+    <section class="daypages" id="daypages" aria-labelledby="dpTitle">
+      <div class="wrap">
+        <div class="chapter reveal">
+          <span class="mega" aria-hidden="true">04</span>
+          <div>
+            <div class="ch-title-row">
+              <h2 class="chapter-title" id="dpTitle" data-i18n="ui.dp_title">一日四頁</h2>
+              <span class="sticker st-4" aria-hidden="true" title="太陽"><svg viewBox="0 0 48 48" focusable="false"><use href="#st-sun"/></svg></span>
+            </div>
+            <p class="chapter-sub" data-i18n="ui.dp_sub">同一條路，四個鐘數。一頁一格，慢慢揭。</p>
+          </div>
+          <span class="vmark" aria-hidden="true">DAY PAGES</span>
+        </div>
+        <div class="dp-stack" id="dpStack"></div>
+        <div class="dp-nav">
+          <button class="dp-btn" type="button" id="dpPrev" data-i18n="ui.dp_prev" data-i18n-attr="aria-label:ui.dp_prev">上一頁</button>
+          <div class="dp-dots" id="dpDots" role="group" data-i18n-attr="aria-label:ui.dp_dots"></div>
+          <button class="dp-btn" type="button" id="dpNext" data-i18n="ui.dp_next" data-i18n-attr="aria-label:ui.dp_next">下一頁</button>
+        </div>
+        <p class="sr-only" id="dpLive" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="ledger-book" id="shops" aria-labelledby="shTitle">
+      <div class="wrap">
+        <div class="chapter reveal">
+          <span class="mega" aria-hidden="true">05</span>
+          <div>
+            <div class="ch-title-row">
+              <h2 class="chapter-title" id="shTitle" data-i18n="ui.ledger_title">街坊名錄</h2>
+              <span class="sticker st-3" aria-hidden="true" title="咖啡"><svg viewBox="0 0 48 48" focusable="false"><use href="#st-coffee"/></svg></span>
+            </div>
+            <p class="chapter-sub" data-i18n="ui.ledger_sub">24 家店，開關時間同地址都寫低。揀類別、限人均，慢慢睇。</p>
+          </div>
+          <span class="vmark" aria-hidden="true">SHOPS</span>
+        </div>
+        <div class="shop-filters" id="shopFilters"></div>
+        <p class="shop-count" id="shopCount" role="status" aria-live="polite"></p>
+        <div class="shop-grid" id="shopGrid"></div>
+      </div>
+    </section>
+
+    <section class="open-now" id="opennow" aria-labelledby="onTitle">
+      <div class="wrap">
+        <div class="chapter reveal">
+          <span class="mega" aria-hidden="true">06</span>
+          <div>
+            <div class="ch-title-row">
+              <h2 class="chapter-title" id="onTitle" data-i18n="ui.onnow_title">今晚仲開住</h2>
+              <span class="sticker st-7" aria-hidden="true" title="星"><svg viewBox="0 0 48 48" focusable="false"><use href="#st-star"/></svg></span>
+            </div>
+            <p class="chapter-sub" data-i18n="ui.onnow_sub">跟住你上面揀嘅時段計：呢個鐘數，邊幾間仲開住。</p>
+          </div>
+          <span class="vmark" aria-hidden="true">OPEN NOW</span>
+        </div>
+        <p class="on-note" id="onNote"></p>
+        <div class="on-list" id="onList"></div>
+      </div>
+    </section>
+
+    <section class="money" id="money" aria-labelledby="mnTitle">
+      <div class="wrap">
+        <div class="chapter reveal">
+          <span class="mega" aria-hidden="true">07</span>
+          <div>
+            <div class="ch-title-row">
+              <h2 class="chapter-title" id="mnTitle" data-i18n="ui.money_title">錢從哪來</h2>
+              <span class="sticker st-8" aria-hidden="true" title="葉"><svg viewBox="0 0 48 48" focusable="false"><use href="#st-leaf"/></svg></span>
+            </div>
+            <p class="chapter-sub" data-i18n="ui.money_sub">同一碗粉麵，行過去食，或者叫外賣。差額去咗邊。</p>
+          </div>
+          <span class="vmark" aria-hidden="true">MONEY</span>
+        </div>
+        <div class="mn-row" id="mnRows"></div>
+        <div class="mn-bar" id="mnBar"></div>
+        <div class="mn-legend" id="mnLegend"></div>
+        <p class="mn-note" id="mnNote"></p>
+        <p class="mn-rates" id="mnRates"></p>
+      </div>
+    </section>
+
+    <section class="trails" id="trails" aria-labelledby="trTitle">
+      <div class="wrap">
+        <div class="chapter reveal">
+          <span class="mega" aria-hidden="true">08</span>
+          <div>
+            <div class="ch-title-row">
+              <h2 class="chapter-title" id="trTitle" data-i18n="ui.trails_title">山徑檔案</h2>
+              <span class="sticker st-1" aria-hidden="true" title="山"><svg viewBox="0 0 48 48" focusable="false"><use href="#st-mountain"/></svg></span>
+            </div>
+            <p class="chapter-sub" data-i18n="ui.trails_sub">三條山徑：長度、需時、難度、沿途有咩，全部寫低。</p>
+          </div>
+          <span class="vmark" aria-hidden="true">TRAILS</span>
+        </div>
+        <div class="tr-grid" id="trGrid"></div>
+      </div>
+    </section>
+
+    <section class="shots" id="shots" aria-labelledby="shotTitle">
+      <div class="wrap">
+        <div class="chapter reveal">
+          <span class="mega" aria-hidden="true">09</span>
+          <div>
+            <div class="ch-title-row">
+              <h2 class="chapter-title" id="shotTitle" data-i18n="ui.shots_title">拍照點</h2>
+              <span class="sticker st-5" aria-hidden="true" title="貓"><svg viewBox="0 0 48 48" focusable="false"><use href="#st-cat"/></svg></span>
+            </div>
+            <p class="chapter-sub" data-i18n="ui.shots_sub">五個位，各自嘅最佳時間同點樣構圖。</p>
+          </div>
+          <span class="vmark" aria-hidden="true">PHOTOS</span>
+        </div>
+        <div class="sh-grid" id="shGrid"></div>
+      </div>
+    </section>
+
+    <section class="eras" id="eras" aria-labelledby="erasTitle">
+      <div class="wrap">
+        <div class="chapter reveal">
+          <span class="mega" aria-hidden="true">10</span>
+          <div>
+            <div class="ch-title-row">
+              <h2 class="chapter-title" id="erasTitle" data-i18n="ui.eras_title">這條路走了四十年</h2>
+              <span class="sticker st-6" aria-hidden="true" title="電車"><svg viewBox="0 0 48 48" focusable="false"><use href="#st-train"/></svg></span>
+            </div>
+            <p class="chapter-sub" data-i18n="ui.eras_sub">由 1957 年的水塘，到 2026 年的一碗粉麵。同一條路上，四個時刻。</p>
+          </div>
+          <span class="vmark" aria-hidden="true">HISTORY</span>
+        </div>
+        <ol class="era-strip" id="eraStrip"></ol>
+      </div>
+    </section>
+
+
+
+</main>
+
+<footer class="foot" id="footer">
+  <div class="wrap">
+    <div class="foot-grid reveal">
+      <div class="foot-col">
+        <span class="micro" data-i18n="ui.micro_source">來源與隱私</span>
+        <p class="foot-line" data-i18n="meta.promise">0 廣告位 · 0 第三方請求 · 0 追蹤 · 價格由學生校準</p>
+        <p class="foot-line" data-i18n="ui.corner">本頁面無第三方請求：字體、圖片、腳本全部本地載入，沒有追蹤像素。</p>
+        <p class="foot-line dim" data-i18n="platformExplainer.demo">本頁面所有金額為演示估算。</p>
+      </div>
+      <div class="foot-col">
+        <span class="micro" data-i18n="ui.nav_about">這個網站</span>
+        <ul class="refuse" id="refuseList"></ul>
+      </div>
+    </div>
+    <p class="foot-main" data-i18n="ui.card_footer_line">嶺南慢行 · 由學生共建。沒有公司，沒有廣告，沒有演算法。</p>
+    <noscript>
+      <p class="foot-line dim" data-i18n="ui.noscript_note">語言切換需要 JavaScript；所有中文內容在無腳本時依然可讀。</p>
+    </noscript>
+  </div>
+</footer>
+
+<div class="drawer-root" id="drawerRoot" hidden>
+  <div class="drawer-backdrop" data-close-drawer></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" tabindex="-1">
+    <div class="drawer-head">
+      <span class="micro" data-i18n="ui.micro_shop">街坊店</span>
+      <h2 class="drawer-title" id="drawerTitle"></h2>
+      <button class="icon-btn" type="button" data-close-drawer data-i18n-attr="aria-label:ui.close">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 6 L18 18 M18 6 L6 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+</div>
+
+<div class="modal-root" id="modalRoot" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+    <div class="modal-head">
+      <span class="micro" data-i18n="ui.micro_about">這個網站</span>
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <button class="icon-btn" type="button" data-close-modal data-i18n-attr="aria-label:ui.close">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 6 L18 18 M18 6 L6 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<!-- 同行卡層（全屏，不跳頁） -->
+<div class="card-layer" id="cardLayer" hidden>
+  <div class="card-layer-bg" id="cardLayerBg"></div>
+  <div class="card-layer-in">
+    <div class="ck-topbar">
+      <b data-i18n="ui.card_title">嶺南慢行 · 同行卡</b>
+      <span data-i18n="ui.card_sub">同行卡 · COMPANY CARD</span>
+      <button class="ck-lang" type="button" id="cardLangBtn">EN</button>
+      <button class="ck-close" type="button" id="cardClose" data-i18n-attr="aria-label:ui.close">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M6 6 L18 18 M18 6 L6 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <div class="ck-stage">
+      <div class="ck-ticket" id="ckTicket">
+        <div class="ck-top" id="ckTop">
+          <div class="ck-inner">
+            <div class="ck-head">
+              <b data-i18n="ui.card_title">嶺南慢行 · 同行卡</b>
+              <span class="ck-no" id="ckNo">No. ——</span>
+            </div>
+            <div class="ck-deco">
+              <span class="sticker st-5" aria-hidden="true" title="貓"><svg viewBox="0 0 48 48" focusable="false"><use href="#st-cat"/></svg></span><span class="sticker st-2" aria-hidden="true" title="箭嘴"><svg viewBox="0 0 48 48" focusable="false"><use href="#st-arrow"/></svg></span>
+            </div>
+            <p class="ck-why" id="ckWhy"></p>
+            <div class="ck-stamps" id="ckStamps"></div>
+            <div class="ck-rows" id="ckRows"></div>
+            <div class="ck-sum" id="ckSum"></div>
+            <div class="ck-tags" id="ckTags"></div>
+            <div class="ck-foot">
+              <div class="ck-micro" data-i18n="ui.card_micro">此卡由發起人自行填寫 · 不代表任何平台推薦 · 票上冇人氣分數</div>
+              <div class="ck-barcode" id="ckBarcode" aria-hidden="true"></div>
+            </div>
+          </div>
+          <button class="ck-handle" id="ckHandle" type="button"><span data-i18n="ui.card_tear">撕開，交畀佢</span></button>
+        </div>
+        <div class="ck-perf" aria-hidden="true"></div>
+        <div class="ck-stub" id="ckStub">
+          <div class="ck-inner">
+            <div class="ck-stub-title"><span data-i18n="ui.card_stub_title">副券 · 這一趟的記錄</span></div>
+            <div class="ck-stub-body" id="ckStubBody"></div>
+          </div>
+        </div>
+        <div class="ck-redseal" id="ckRedseal" aria-hidden="true"><span data-i18n="ui.card_seal">已撕開</span></div>
+      </div>
+      <p class="ck-note" id="ckNote"></p>
+      <p class="ck-hint" data-i18n="ui.card_tear_hint">按住票面或者「撕開」個拉片，向上一拉就撕得開；拉落副券一樣得。</p>
+    </div>
+
+    <aside class="ck-side">
+      <div class="ck-group">
+        <span class="ck-label" data-i18n="ui.card_with">和誰</span>
+        <div class="ck-items" id="ckPeople"></div>
+      </div>
+      <div class="ck-group">
+        <span class="ck-label" data-i18n="ui.card_slot_label">幾點集合</span>
+        <div class="ck-items" id="ckSlots"></div>
+      </div>
+      <div class="ck-group">
+        <span class="ck-label" data-i18n="ui.card_each">每人預算</span>
+        <div class="ck-items" id="ckBudgets"></div>
+      </div>
+      <div class="ck-group">
+        <span class="ck-label" data-i18n="ui.card_shop_label">落腳邊</span>
+        <div class="ck-items" id="ckShops"></div>
+      </div>
+      <div class="ck-acts">
+        <button class="ck-btn is-primary" type="button" id="ckTearBtn" data-i18n="ui.card_tear">撕開，交畀佢</button>
+        <button class="ck-btn" type="button" id="ckCopyBtn" data-i18n="ui.card_copy">複製連結</button>
+        <button class="ck-btn" type="button" id="ckBackBtn" hidden data-i18n="ui.card_back">收返張卡</button>
+      </div>
+      <div class="ck-archive" id="ckArchive" hidden>
+        <span class="ck-archive-label" data-i18n="ui.card_archive">你做過的卡</span>
+        <div class="ck-archive-stack" id="ckArchiveStack"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- 同行卡分享彈層 -->
+<div class="ck-share" id="ckShare" hidden>
+  <div class="ck-share-bg" id="ckShareBg"></div>
+  <div class="ck-share-card" role="dialog" aria-modal="true" aria-labelledby="ckShareTitle" tabindex="-1">
+    <h2 id="ckShareTitle" data-i18n="ui.card_share_title">卡已經撕開</h2>
+    <p data-i18n="ui.card_share_body">把上半張發畀佢。對方打開連結，見到同一張卡。</p>
+    <div class="ck-link-row">
+      <input id="ckLinkInput" readonly aria-label="link">
+      <button class="ck-btn is-primary" type="button" id="ckCopyBtn2" data-i18n="ui.card_copy2">複製</button>
+    </div>
+    <button class="ck-btn" type="button" id="ckShareClose" data-i18n="ui.card_share_close">閂咗佢</button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
