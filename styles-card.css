@@ -1,0 +1,264 @@
+/* ============================================================
+   嶺南慢行 · 主站附加樣式
+   1) 手繪貼紙（symbol 庫在 index.html 內聯）
+   2) 同行卡層（票、章、撕票、分享、归档）
+   零第三方請求 · 圓角 ≤ 8px · 不用 backdrop-filter · 不用 emoji
+   ============================================================ */
+
+/* ---------------- 1. 手繪貼紙 ---------------- */
+.sticker{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;margin-left:10px;vertical-align:-7px;
+  background:rgba(252,248,239,.94);
+  border:1px solid rgba(26,20,14,.20);
+  border-radius:4px;
+  color:rgba(26,20,14,.66);
+  box-shadow:0 1px 2px rgba(70,55,30,.20);
+  transform:rotate(-6deg);
+  pointer-events:none;
+  -webkit-user-select:none;user-select:none;
+  flex:0 0 auto;
+}
+.sticker svg{width:21px;height:21px;display:block}
+.sticker.st-2{transform:rotate(5deg);color:rgba(168,67,47,.74)}
+.sticker.st-3{transform:rotate(-3deg);color:rgba(63,107,71,.72)}
+.sticker.st-4{transform:rotate(7deg);color:rgba(138,100,20,.74)}
+.sticker.st-5{transform:rotate(-8deg);color:rgba(26,20,14,.60)}
+.sticker.st-6{transform:rotate(3deg);color:rgba(63,107,71,.72)}
+.sticker.st-7{transform:rotate(6deg);color:rgba(168,67,47,.74)}
+.sticker.st-8{transform:rotate(-5deg);color:rgba(138,100,20,.74)}
+.sticker-corner{position:absolute;width:34px;height:34px;margin:0;z-index:2}
+
+/* ---------------- 2. 同行卡層 ---------------- */
+.card-layer{
+  position:fixed;inset:0;z-index:1200;overflow-y:auto;overflow-x:hidden;
+  background:#D9CFB8;color:#1A1D23;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+}
+.card-layer[hidden]{display:none}
+.card-layer-bg{position:fixed;inset:0;background:rgba(58,46,28,.36);pointer-events:none}
+.card-layer-in{
+  position:relative;max-width:1120px;margin:0 auto;
+  padding:26px clamp(14px,4vw,36px) 72px;
+  display:grid;grid-template-columns:minmax(300px,1fr) minmax(260px,330px);
+  gap:clamp(18px,3vw,44px);align-items:start;
+}
+.ck-topbar{
+  grid-column:1/-1;display:flex;align-items:baseline;gap:12px;
+  padding-bottom:10px;border-bottom:1px solid rgba(26,20,14,.22);
+}
+.ck-topbar b{font-family:"Noto Serif SC","Source Han Serif SC","Songti SC",Georgia,serif;font-size:1.02rem;letter-spacing:.05em}
+.ck-topbar span{font-size:.62rem;letter-spacing:.2em;color:#6E6A61}
+.ck-close{
+  margin-left:auto;width:34px;height:34px;padding:0;cursor:pointer;
+  background:#FBF7ED;border:1px solid rgba(26,20,14,.30);border-radius:3px;
+  color:#454A52;display:grid;place-items:center;
+  transition:border-color .2s,color .2s,transform .2s;
+}
+.ck-close:hover{border-color:#A8432F;color:#A8432F;transform:translateY(-1px)}
+.ck-close:focus-visible{outline:2px solid #A8432F;outline-offset:2px}
+
+/* 票 */
+.ck-stage{display:flex;flex-direction:column;align-items:center}
+.ck-ticket{
+  position:relative;width:100%;max-width:520px;
+  background:#FBF7ED;border:1px solid rgba(26,20,14,.20);border-radius:2px;
+  box-shadow:0 18px 44px rgba(70,55,30,.26);
+}
+.ck-ticket::before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:var(--ck-tint,rgba(0,0,0,0));
+}
+.ck-inner{padding:22px 22px 16px;position:relative;z-index:2}
+.ck-top{position:relative;transition:transform .55s cubic-bezier(.22,.61,.36,1),filter .4s}
+.ck-ticket.is-torn .ck-top{transform:translateY(-26px) rotate(-1.4deg);filter:drop-shadow(0 14px 22px rgba(60,45,20,.26))}
+.ck-head{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid rgba(26,20,14,.34);padding-bottom:9px}
+.ck-head b{font-family:"Noto Serif SC","Source Han Serif SC","Songti SC",Georgia,serif;font-size:.95rem;letter-spacing:.04em}
+.ck-no{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.7rem;letter-spacing:.12em;color:#6E6A61;margin-left:auto}
+.ck-why{margin:11px 0 0;font-size:.74rem;line-height:1.7;color:#6E6A61;border-left:2px solid #8A6414;padding-left:9px}
+.ck-stamps{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0 2px}
+.ck-stamp{
+  filter:url(#rough);
+  border:1.9px solid currentColor;border-radius:3px;
+  padding:5px 10px;font-size:.76rem;letter-spacing:.07em;line-height:1.25;
+  opacity:.95;transform:rotate(-2.2deg);color:#A8432F;
+  animation:ckStampIn .38s cubic-bezier(.2,1.5,.4,1);
+}
+.ck-stamp.is-2{transform:rotate(1.8deg);color:#8A6414}
+.ck-stamp.is-3{transform:rotate(-1.2deg);color:#3F6B47}
+.ck-stamp.is-4{transform:rotate(2.6deg);color:#454A52}
+.ck-stamp b{
+  display:block;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  font-size:.62rem;letter-spacing:.14em;opacity:.72;font-weight:400;margin-top:2px;
+}
+@keyframes ckStampIn{from{opacity:0;transform:scale(1.45) rotate(-8deg)}to{opacity:.95}}
+
+.ck-rows{margin-top:13px}
+.ck-row{display:grid;grid-template-columns:56px 1fr auto;gap:11px;align-items:baseline;padding:7px 0;border-bottom:1px dotted rgba(26,20,14,.22)}
+.ck-row:last-child{border-bottom:0}
+.ck-time{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.84rem;font-variant-numeric:tabular-nums;color:#454A52}
+.ck-name{font-size:.9rem;line-height:1.35}
+.ck-name small{display:block;color:#6E6A61;font-size:.7rem;margin-top:3px;line-height:1.5}
+.ck-stay{font-size:.68rem;color:#6E6A61;letter-spacing:.04em;white-space:nowrap}
+.ck-row.is-start .ck-name{font-weight:600}
+
+.ck-sum{margin-top:13px;border-top:1px solid rgba(26,20,14,.34);padding-top:11px}
+.ck-line{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:4px 0;font-size:.84rem;color:#454A52}
+.ck-line b{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-weight:400;font-variant-numeric:tabular-nums;color:#1A1D23}
+.ck-line.is-walk b{font-family:"Noto Serif SC","Songti SC",Georgia,serif;font-size:1.5rem;color:#8B3320}
+.ck-delta{margin-top:10px;padding:9px 11px;background:rgba(168,67,47,.07);border-left:2px solid #A8432F;font-size:.8rem;line-height:1.7;color:#454A52}
+.ck-tags{margin-top:10px;font-size:.68rem;line-height:1.85;color:#8C857A}
+.ck-tags b{color:#6E6A61;font-weight:400}
+
+.ck-foot{margin-top:15px;padding-top:10px;border-top:1px solid rgba(26,20,14,.18);display:flex;align-items:flex-end;gap:14px}
+.ck-micro{font-size:.58rem;line-height:1.7;letter-spacing:.05em;color:#8C857A;flex:1 1 auto}
+.ck-barcode{display:flex;align-items:flex-end;gap:1.5px;height:30px;flex:0 0 auto;filter:url(#rough-soft);opacity:.8}
+.ck-barcode i{display:block;width:2px;background:#1A1D23;height:100%}
+
+/* 騎縫齒 + 副券 */
+.ck-perf{position:relative;height:0;z-index:2}
+.ck-perf::before{
+  content:"";position:absolute;left:0;right:0;top:-9px;height:18px;
+  background:radial-gradient(circle at 9px 9px,#D9CFB8 8px,transparent 8.5px) 0 0/18px 18px repeat-x;
+}
+.ck-perf::after{content:"";position:absolute;left:10px;right:10px;top:0;border-top:1px dashed rgba(26,20,14,.34)}
+.ck-stub{background:rgba(238,231,214,.75);position:relative;z-index:2}
+.ck-stub .ck-inner{padding:15px 22px 18px}
+.ck-stub-title{font-size:.6rem;letter-spacing:.2em;color:#6E6A61;display:flex;align-items:center;gap:8px}
+.ck-stub-title::after{content:"";flex:1;border-top:1px dotted rgba(26,20,14,.2)}
+.ck-stub-body{margin-top:8px;font-size:.8rem;line-height:1.75;color:#454A52}
+.ck-stub-body em{display:block;font-style:normal;color:#6E6A61;font-size:.72rem;margin-top:5px;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+
+/* 朱紅印 */
+.ck-redseal{
+  position:absolute;right:20px;bottom:70px;z-index:5;
+  width:74px;height:74px;border:2.4px solid #A8432F;border-radius:50%;
+  display:grid;place-items:center;color:#A8432F;
+  font-family:"Noto Serif SC","Songti SC",Georgia,serif;font-size:.8rem;letter-spacing:.08em;
+  transform:rotate(-14deg) scale(1.5);opacity:0;pointer-events:none;
+  transition:transform .45s cubic-bezier(.2,1.4,.4,1),opacity .3s;
+  filter:url(#rough);
+}
+.ck-ticket.is-torn .ck-redseal{transform:rotate(-14deg) scale(1);opacity:.82}
+
+/* 撕票拉片 */
+.ck-handle{
+  position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);
+  width:112px;height:30px;padding:0;background:#FBF7ED;
+  border:1px solid rgba(26,20,14,.30);border-radius:15px;cursor:grab;touch-action:none;z-index:6;
+  box-shadow:0 1px 0 rgba(70,55,30,.10);display:flex;align-items:center;justify-content:center;
+  font-size:.62rem;letter-spacing:.14em;color:#6E6A61;
+  transition:transform .2s,box-shadow .2s,color .2s;
+}
+.ck-handle::before{
+  content:"";position:absolute;left:50%;top:-7px;transform:translateX(-50%);
+  width:44px;height:7px;
+  background:repeating-linear-gradient(90deg,rgba(26,20,14,.34) 0 4px,transparent 4px 8px);
+}
+.ck-handle:hover{color:#A8432F}
+.ck-handle.is-drag{transform:translateX(-50%) translateY(-2px)}
+.ck-handle:focus-visible{outline:2px solid #A8432F;outline-offset:3px}
+body.is-tearing{user-select:none;-webkit-user-select:none;cursor:grabbing}
+body.is-tearing .ck-top{transition:none}
+
+.ck-note{margin-top:13px;font-size:.72rem;color:#6E6A61;letter-spacing:.04em;text-align:center}
+.ck-hint{margin:7px 0 0;max-width:420px;text-align:center;font-size:.7rem;line-height:1.8;color:#8C857A;letter-spacing:.03em}
+
+/* 側欄：印台 */
+.ck-side{position:sticky;top:22px;display:flex;flex-direction:column;gap:18px}
+.ck-group{border-top:1px solid rgba(26,20,14,.22);padding-top:12px}
+.ck-group:first-of-type{border-top:0;padding-top:0}
+.ck-label{display:block;font-size:.62rem;letter-spacing:.2em;color:#6E6A61;margin-bottom:9px}
+.ck-items{display:flex;flex-wrap:wrap;gap:7px}
+.ck-chip{
+  background:rgba(255,255,255,.36);border:1px solid rgba(26,20,14,.22);border-radius:2px;
+  padding:8px 12px;font-size:.8rem;cursor:pointer;color:#1A1D23;
+  transition:background .18s,border-color .18s,color .18s,transform .18s;
+}
+.ck-chip:hover{border-color:#454A52;transform:translateY(-1px)}
+.ck-chip.is-on{background:#1A1D23;border-color:#1A1D23;color:#FBF7ED}
+.ck-chip:focus-visible{outline:2px solid #A8432F;outline-offset:2px}
+.ck-chip small{display:block;font-size:.62rem;letter-spacing:.1em;opacity:.72;margin-top:2px;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+
+.ck-acts{display:flex;gap:8px;flex-wrap:wrap}
+.ck-btn{
+  border:1px solid rgba(26,20,14,.32);background:#FBF7ED;border-radius:2px;
+  padding:11px 16px;font-size:.82rem;cursor:pointer;letter-spacing:.04em;color:#1A1D23;
+  box-shadow:0 1px 0 rgba(70,55,30,.10);transition:background .2s,color .2s,transform .2s,border-color .2s;
+}
+.ck-btn:hover{transform:translateY(-1px);border-color:#454A52}
+.ck-btn.is-primary{background:#1A1D23;border-color:#1A1D23;color:#FBF7ED}
+.ck-btn.is-primary:hover{background:#A8432F;border-color:#A8432F}
+.ck-btn:focus-visible{outline:2px solid #A8432F;outline-offset:2px}
+.ck-btn[hidden]{display:none}
+
+/* 做過的卡 */
+.ck-archive{border-top:1px solid rgba(26,20,14,.22);padding-top:13px}
+.ck-archive[hidden]{display:none}
+.ck-archive-label{display:block;font-size:.62rem;letter-spacing:.2em;color:#6E6A61;margin-bottom:9px}
+.ck-archive-stack{display:flex;flex-direction:column;gap:6px}
+.ck-ar{
+  display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.32);
+  border:1px solid rgba(26,20,14,.2);border-left:2px solid #8A6414;
+  padding:7px 10px;font-size:.74rem;cursor:pointer;color:#454A52;text-align:left;width:100%;
+  transition:background .2s,transform .2s;
+}
+.ck-ar:hover{background:rgba(255,255,255,.6);transform:translateX(2px)}
+.ck-ar:focus-visible{outline:2px solid #A8432F;outline-offset:2px}
+.ck-ar b{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-weight:400;color:#6E6A61;font-size:.7rem}
+.ck-ar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* 分享彈層 */
+.ck-share{position:fixed;inset:0;z-index:1300;display:grid;place-items:center;padding:20px}
+.ck-share[hidden]{display:none}
+.ck-share-bg{position:absolute;inset:0;background:rgba(58,46,28,.44)}
+.ck-share-card{
+  position:relative;background:#FBF7ED;border:1px solid rgba(26,20,14,.24);border-radius:2px;
+  padding:24px;max-width:520px;width:100%;box-shadow:0 18px 44px rgba(70,55,30,.3);
+}
+.ck-share-card h2{font-family:"Noto Serif SC","Songti SC",Georgia,serif;font-size:1.25rem;margin:0 0 8px}
+.ck-share-card p{margin:0 0 15px;font-size:.84rem;line-height:1.8;color:#454A52}
+.ck-link-row{display:flex;gap:8px;margin-bottom:13px}
+.ck-link-row input{
+  flex:1;min-width:0;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.72rem;
+  padding:10px 11px;background:#F4EEE0;border:1px solid rgba(26,20,14,.22);border-radius:2px;color:#454A52;
+}
+.ck-link-row input:focus-visible{outline:2px solid #A8432F;outline-offset:2px}
+
+@media (max-width:900px){
+  .card-layer-in{grid-template-columns:1fr;gap:20px}
+  .ck-side{position:static}
+}
+@media (max-width:520px){
+  .ck-inner{padding:18px 16px 14px}
+  .ck-row{grid-template-columns:48px 1fr;gap:8px}
+  .ck-stay{grid-column:2}
+  .ck-redseal{width:60px;height:60px;bottom:62px;right:14px;font-size:.7rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .card-layer *,.ck-share *{transition:none !important;animation:none !important}
+}
+
+/* ---------------- 3. 貼紙落位（章節標題 / 路線卡角落 / 膠片條首尾） ---------------- */
+.ch-title-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ch-title-row .sticker{margin-left:0}
+.route-head{position:relative}
+.card-make{margin-left:12px}
+.card-make:focus-visible{outline:2px solid var(--amber-300);outline-offset:3px}
+.ck-deco{display:flex;justify-content:flex-end;gap:6px;margin-top:9px}
+.ck-deco .sticker{margin-left:0;width:26px;height:26px}
+.ck-deco .sticker svg{width:18px;height:18px}
+.sticker.tl{left:8px;top:8px}
+.sticker.tr{right:8px;top:8px}
+.sticker.bl{left:8px;bottom:8px}
+.sticker.br{right:8px;bottom:8px}
+
+body.is-card-open{overflow:hidden}
+.ck-lang{
+  padding:6px 12px;font-size:.68rem;letter-spacing:.16em;cursor:pointer;
+  background:transparent;border:1px solid rgba(26,20,14,.30);border-radius:2px;color:#454A52;
+  transition:border-color .2s,color .2s;
+}
+.ck-lang:hover{border-color:#A8432F;color:#A8432F}
+.ck-lang:focus-visible{outline:2px solid #A8432F;outline-offset:2px}
+.ck-share{color:#1A1D23;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif}
