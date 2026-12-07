@@ -4,6 +4,18 @@
 var D = window.LINGNAN;
 if (!D) { return; }
 
+/* 照片：倉庫主用 assets-svg/*.svg（內嵌 base64 JPEG），失敗時回退 assets/*.jpg */
+function photoPath(name) { return 'assets-svg/' + name + '.svg'; }
+function setPhoto(img, name) {
+  if (!img) { return; }
+  img.addEventListener('error', function () {
+    if (img.getAttribute('data-photo-fallback') === '1') { img.removeAttribute('src'); return; }
+    img.setAttribute('data-photo-fallback', '1');
+    img.src = 'assets/' + name + '.jpg';
+  });
+  img.src = photoPath(name);
+}
+
 /* ------------------------------------------------------------------
    文案擴展：data.js 未收錄、但 SPEC 指定要出現的詞條（同樣中英雙份）
    data.js 裏已有的文案一律直接讀 data.js，不在這裏重複。
@@ -653,7 +665,7 @@ function renderPlaceCard() {
   var media = el('div', 'place-media');
   if (p.photo) {
     var img = el('img');
-    img.src = 'assets/' + p.photo + '.jpg';
+    setPhoto(img, p.photo);
     img.alt = pick(p.name, state.lang);
     img.loading = 'lazy';
     media.appendChild(img);
@@ -2033,7 +2045,7 @@ function currentRoute() {
 }
 function filmPhoto(stop) {
   var p = (stop && stop.poi) ? D.pois[stop.poi] : null;
-  return 'assets/' + ((p && p.photo) ? p.photo : 'hill-path') + '.jpg';
+  return photoPath((p && p.photo) ? p.photo : 'hill-path');
 }
 function filmShell() {
   var sec = $('#filmStripSec');
@@ -2242,7 +2254,7 @@ function renderEras() {
     var li = el('li', 'era');
     var fig = el('figure', 'era-media reveal-mask');
     var img = el('img');
-    img.src = 'assets/' + e.photo + '.jpg';
+    setPhoto(img, e.photo);
     img.alt = pick(e.title, state.lang);
     img.loading = 'lazy';
     fig.appendChild(img);
@@ -2315,7 +2327,7 @@ function buildDayPages() {
 
     var media = el('figure', 'dp-media');
     var img = el('img');
-    img.setAttribute('src', 'assets/' + (DP_PHOTOS[slot.id] || 'wet-market') + '.jpg');
+    setPhoto(img, DP_PHOTOS[slot.id] || 'wet-market');
     img.setAttribute('alt', pick(slot.label, state.lang));
     img.setAttribute('loading', 'lazy');
     media.appendChild(img);
@@ -2714,7 +2726,7 @@ function renderTrails() {
   (D.trails || []).forEach(function (tr) {
     var card = el('article', 'tr-card');
     var img = el('img');
-    img.setAttribute('src', 'assets/' + tr.photo + '.jpg');
+    setPhoto(img, tr.photo);
     img.setAttribute('alt', pick(tr.name, state.lang));
     img.setAttribute('loading', 'lazy');
     card.appendChild(img);
@@ -2748,7 +2760,7 @@ function renderShots() {
   (D.shotSpots || []).forEach(function (sp) {
     var card = el('article', 'sh-card');
     var img = el('img');
-    img.setAttribute('src', 'assets/' + sp.photo + '.jpg');
+    setPhoto(img, sp.photo);
     img.setAttribute('alt', pick(sp.n, state.lang));
     img.setAttribute('loading', 'lazy');
     card.appendChild(img);
