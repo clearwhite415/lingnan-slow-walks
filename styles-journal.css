@@ -1,0 +1,620 @@
+/* ============================================================
+   岭南慢行 · 日式手帐 / 清新文艺  JOURNAL EDITION
+   方格纸 · 和纸胶带 · 拍立得 · 手绘贴纸 · 淡墨
+   ============================================================ */
+
+:root{
+  --paper:#FBF7EC;
+  --paper-2:#F4EEDE;
+  --paper-3:#EAE1CC;
+  --ink:#23262B;
+  --ink-2:#4A4F57;
+  --muted:#7C776C;
+  --faint:#A79F8E;
+  --rule:rgba(35,38,43,.13);
+  --rule-2:rgba(35,38,43,.26);
+  --vermilion:#B4553F;
+  --vermilion-2:#98422F;
+  --matcha:#7C9B6E;
+  --sakura:#E0B2A2;
+  --washi:#B9CFD3;
+  --mustard:#D3B45F;
+  --sea-700:#D9E5E2;
+  --sea-600:#B6CDCB;
+  --amber-300:#9A7420;
+  --amber-200:#B78C2C;
+  --amber-500:#7A5A16;
+  --amber-wash:rgba(211,180,95,.18);
+  --jade-300:#5E7F53;
+  --jade-500:#6E9060;
+  --jade-wash:rgba(110,144,96,.12);
+  --lu-red-wash:rgba(180,85,63,.09);
+  --shadow-1:0 1px 0 rgba(70,55,30,.06);
+  --shadow-2:0 10px 26px rgba(70,55,30,.12);
+  --shadow-3:0 24px 52px rgba(70,55,30,.18);
+  --hair:1px solid var(--rule);
+  --hair-strong:1px solid var(--rule-2);
+}
+
+/* ---------- 方格纸 ---------- */
+body{
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(rgba(35,38,43,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(35,38,43,.045) 1px, transparent 1px);
+  background-size:26px 26px;
+  background-position:-1px -1px;
+  color:var(--ink);
+}
+.grain-svg{ mix-blend-mode:multiply; opacity:.55; }
+.grain-a{ opacity:.05; }
+body::before{
+  background:
+    radial-gradient(120% 84% at 50% -12%, rgba(255,252,244,.95), transparent 62%),
+    radial-gradient(90% 62% at 90% 108%, rgba(224,178,162,.22), transparent 72%);
+}
+body::after{
+  background:radial-gradient(130% 100% at 50% 42%, rgba(255,255,255,.42) 0%, rgba(255,255,255,0) 60%);
+}
+
+/* ---------- 装订线 ---------- */
+.wrap{ position:relative; }
+@media (min-width: 1100px){
+  .wrap::before{
+    content:"";position:absolute;left:clamp(18px,4vw,44px);top:-40px;bottom:-40px;
+    border-left:1px dashed rgba(35,38,43,.16);
+  }
+}
+
+/* ---------- 顶栏 ---------- */
+.topbar{
+  background:rgba(251,247,236,.92);
+  border-bottom:1px solid var(--rule);
+  backdrop-filter:none;
+}
+.topbar.is-solid{ background:rgba(251,247,236,.97); border-bottom-color:var(--rule-2); }
+.brand-name{ color:var(--ink); }
+.seal{ color:var(--vermilion); }
+.topnav a{ color:var(--ink-2); }
+.topnav a:hover{ color:var(--vermilion); text-decoration-color:var(--vermilion); }
+.badge{ color:var(--muted); border-color:var(--rule-2); background:rgba(255,255,255,.4); }
+.lang-toggle{ color:var(--ink); border-color:var(--rule-2); background:rgba(255,255,255,.4); }
+.lang-toggle:hover{ border-color:var(--vermilion); color:var(--vermilion); }
+.skip-link{ background:var(--ink); color:var(--paper); }
+
+/* ---------- 首屏：拍立得 + 纸 ---------- */
+.mood{ background:transparent; }
+.mood::after{
+  background:linear-gradient(180deg, rgba(251,247,236,.10) 0%, rgba(251,247,236,.55) 55%, rgba(251,247,236,.92) 100%);
+}
+.mood-media{
+  inset:28px 28px 150px 28px;
+  opacity:1;
+  border:12px solid #FEFCF6;
+  border-radius:2px;
+  background-size:cover;
+  transform:rotate(-1.1deg);
+  box-shadow:0 22px 48px rgba(70,55,30,.20), 0 2px 0 rgba(0,0,0,.04);
+  filter:saturate(.88) contrast(.96) brightness(1.02);
+}
+.claim{ color:var(--ink); }
+.hero-folio{ color:var(--muted); }
+.planner{
+  border-top:1px solid var(--rule);
+  padding-top:18px;
+}
+.planner-row .micro{ color:var(--muted); }
+.chip{
+  background:rgba(255,255,255,.62);
+  border-color:var(--rule-2);
+  color:var(--ink-2);
+  box-shadow:var(--shadow-1);
+}
+.chip.is-on{ background:var(--ink); border-color:var(--ink); color:var(--paper); }
+.mood-note{ color:var(--faint); }
+
+/* ---------- 心情便签 ---------- */
+.mood-grid .sticky{
+  background:#FDFBF4;
+  border-color:var(--rule-2);
+  box-shadow:var(--shadow-2);
+  transform:rotate(var(--rot,0deg));
+}
+.mood-grid .sticky:nth-child(2){ background:#F8F3E4; }
+.mood-grid .sticky:nth-child(3){ background:#FAF6EC; }
+.mood-grid .sticky:nth-child(4){ background:#F7F1E2; }
+.mood-grid .sticky:nth-child(5){ background:#FCF8EE; }
+.mood-grid .sticky:nth-child(6){ background:#F6F1E4; }
+.mood-grid .sticky::before{
+  content:"";position:absolute;left:50%;top:-9px;width:74px;height:18px;
+  transform:translateX(-50%) rotate(-2deg);
+  background:repeating-linear-gradient(135deg, rgba(224,178,162,.55) 0 7px, rgba(224,178,162,.22) 7px 14px);
+  border-left:1px solid rgba(255,255,255,.5);
+  border-right:1px solid rgba(255,255,255,.5);
+  opacity:.9;
+}
+.mood-grid .sticky:nth-child(even)::before{
+  background:repeating-linear-gradient(135deg, rgba(185,207,211,.55) 0 7px, rgba(185,207,211,.22) 7px 14px);
+}
+.mood-label{ color:var(--ink); }
+.mood-sub{ color:var(--muted); }
+.sticky.is-on{ border-color:var(--vermilion); box-shadow:0 0 0 2px rgba(180,85,63,.14), var(--shadow-2); }
+
+/* ---------- 章节页眉：印章式编号 ---------- */
+.chapter{ border-bottom-color:var(--rule); }
+.mega{
+  color:var(--vermilion) !important;
+  -webkit-text-stroke:0 !important;
+  font-style:italic;
+  opacity:.9;
+}
+.chapter-title{ color:var(--ink); }
+.chapter-sub{ color:var(--muted); }
+.vmark{ color:var(--faint); }
+.folio{ color:var(--faint); }
+
+/* ---------- 路线区 ---------- */
+.route::before, .commons::before{
+  background:linear-gradient(90deg, transparent, rgba(35,38,43,.16) 18%, rgba(35,38,43,.16) 82%, transparent);
+}
+.route-title{ color:var(--ink); }
+.route-lead{ color:var(--ink-2); }
+.why{ color:var(--muted); }
+.slot-note{ color:var(--muted); }
+.slot-hint{ color:var(--vermilion-2); }
+.metrics{ border-color:var(--rule-2); }
+.metric{ border-right-color:var(--rule); }
+.metric-k, .lstat-k{ color:var(--muted); }
+.metric-v{ color:var(--ink); }
+.meter i{ background:rgba(35,38,43,.14); }
+.meter i.on{ background:var(--vermilion); }
+.meter:not(.is-crowd) i.on{ background:var(--mustard); }
+.afford-tag{ background:var(--ink); color:var(--paper); }
+.afford-line{ color:var(--muted); }
+
+/* 站点卡：索引卡 */
+.stop-card{
+  background:#FDFBF4;
+  border-color:var(--rule);
+  box-shadow:var(--shadow-1);
+}
+.stop-card.is-on{
+  border-color:var(--vermilion);
+  box-shadow:inset 3px 0 0 var(--vermilion), var(--shadow-2);
+}
+
+/* ---------- 地图：纸上手绘 ---------- */
+.map-frame{
+  background:#FBF6E9;
+  border-color:var(--rule-2);
+  box-shadow:var(--shadow-2), inset 0 1px 0 rgba(255,255,255,.6);
+}
+.m-ground{ fill:#F7F1E0; }
+.m-hill{ fill:#E7E6D2; stroke:#B6B49A; stroke-width:1; }
+.m-hill-far{ fill:#EDECDD; stroke:#C4C2A8; stroke-width:1; }
+.m-water{ fill:#DCE8E5; stroke:#B2C8C6; stroke-width:1; }
+.m-coast{ stroke:#B2C8C6; }
+.m-block{ fill:#EDE4CE; stroke:#C6BCA2; stroke-width:.8; }
+.m-road{ stroke:#B4A98F; }
+.m-road-minor{ stroke:#C8BEA6; }
+.m-trail{ stroke:#B6AB92; }
+.m-rail{ stroke:#B6AB92; }
+.m-sun{ fill:#E0A15E; }
+.m-poi{ fill:#FBF7EC; stroke:#948C77; }
+.m-label{ fill:#4B4A43; }
+.m-stop-ring{ fill:#FBF7EC; stroke:var(--vermilion); }
+.m-stop-num{ fill:var(--vermilion); }
+.map-note{ background:rgba(251,247,236,.94); color:var(--muted); border-color:var(--rule); }
+.egg-counter{ background:rgba(251,247,236,.94); border-color:var(--rule); }
+.egg-count{ color:var(--vermilion); }
+.m-grain{ mix-blend-mode:multiply; opacity:.5; }
+
+/* ---------- 胶片条 → 拍立得 ---------- */
+.filmstrip-head{ border-bottom-color:var(--rule); }
+.film-cell{
+  background:#FEFCF6;
+  border-color:rgba(35,38,43,.10);
+  box-shadow:var(--shadow-2);
+  padding-bottom:12px;
+}
+.film-cell:nth-child(odd){ transform:rotate(-.5deg); }
+.film-cell:nth-child(even){ transform:rotate(.45deg); }
+.film-media{ background:#F2ECDD; }
+.film-media img{ filter:contrast(1.03) saturate(.9) brightness(1.03); }
+.film-title{ color:var(--ink); }
+.film-desc, .film-meta{ color:var(--muted); }
+.figcap{ color:var(--muted); }
+.figcap b{ color:var(--vermilion); }
+.sample-badge{ background:rgba(251,247,236,.94); color:var(--ink-2); border-color:var(--rule-2); }
+
+/* ---------- 四十年 ---------- */
+.eras{ background:transparent; }
+.era-media{ background:#F2ECDD; border-color:rgba(35,38,43,.12); box-shadow:var(--shadow-2); }
+.era-media img{ filter:contrast(1.03) saturate(.88) brightness(1.03); }
+.era-year{ color:var(--vermilion) !important; -webkit-text-stroke:0 !important; font-style:italic; }
+.era-title{ color:var(--ink); }
+.era-text{ color:var(--ink-2); }
+
+/* ---------- 一天模拟器 ---------- */
+.daywalk{ background:transparent; }
+.daywalk-pin{ background:transparent; }
+.dw-media{ background:#F2ECDD; border-color:var(--rule-2); box-shadow:var(--shadow-3); }
+.dw-media::after{ background:linear-gradient(180deg, transparent, rgba(251,247,236,.86)); }
+.dw-time{ color:var(--vermilion); -webkit-text-stroke:0; }
+.dw-media .figcap{ color:var(--muted); }
+.dw-media .figcap b{ color:var(--ink); }
+.dw-title{ color:var(--ink); }
+.dw-note{ color:var(--ink-2); }
+.dw-chip{ border-color:var(--rule-2); color:var(--muted); background:rgba(255,255,255,.5); }
+.dw-map{ background:#FBF6E9; border-color:var(--rule); }
+.dw-pin{ fill:#EDE4CE; stroke:#948C77; }
+.dw-pin.is-on{ fill:var(--vermilion); stroke:var(--vermilion); }
+.dw-pin.is-home{ fill:var(--ink); stroke:var(--ink); }
+.dw-pin-label{ fill:#4B4A43; }
+.dw-path{ stroke:var(--vermilion); }
+.dw-bar button{ color:var(--muted); }
+.dw-bar button i{ background:rgba(35,38,43,.16); }
+.dw-bar button.is-on{ color:var(--ink); }
+.dw-bar button.is-on i{ background:var(--vermilion); }
+
+/* ---------- 抽屉与弹层 ---------- */
+.drawer{ background:#FDFAF2; color:var(--ink); border-left-color:var(--rule-2); box-shadow:-22px 0 56px rgba(70,55,30,.16); }
+.drawer-head{ border-bottom-color:var(--rule); }
+.drawer-title{ color:var(--ink); }
+.shop-meta dt{ color:var(--muted); }
+.shop-meta dd{ color:var(--ink-2); }
+.ledger-col{ background:transparent; }
+.ledger-col.is-delivery{ border-left-color:var(--vermilion); }
+.ledger-col.is-walkin{ border-left-color:var(--jade-500); }
+.ledger-h{ color:var(--muted); }
+.ledger-li{ color:var(--muted); border-bottom-color:var(--rule); }
+.ledger-li b{ color:var(--ink); }
+.ledger-total{ border-top-color:var(--rule-2); }
+.ledger-total span{ color:var(--muted); }
+.is-delivery .ledger-total b{ color:var(--vermilion-2); }
+.is-walkin .ledger-total b{ color:var(--jade-300); }
+.lstat-v{ color:var(--ink); }
+.tab{ color:var(--muted); }
+.tab.is-active{ color:var(--vermilion); border-bottom-color:var(--vermilion); }
+.htag{ color:var(--muted); border-color:var(--rule); background:rgba(255,255,255,.5); }
+.htag:hover{ color:var(--ink); border-color:var(--faint); }
+.verdict{ background:var(--ink); color:var(--paper); }
+.calib-note{ color:var(--muted); }
+.toast{ background:var(--ink); color:var(--paper); }
+.modal{ background:rgba(60,48,28,.42); }
+.exp-row{ color:var(--ink-2); border-bottom-color:var(--rule); }
+.exp-pct{ color:var(--ink); }
+.exp-foot{ color:var(--ink-2); }
+.exp-demo{ color:var(--faint); }
+.exp-src{ color:var(--faint); }
+.exp-h{ color:var(--ink); }
+.place-card{ background:#FDFAF2; color:var(--ink); border-color:var(--rule-2); box-shadow:var(--shadow-3); }
+.place-title{ color:var(--ink); }
+.place-meta{ color:var(--muted); }
+.my-route{ background:#FDFAF2; color:var(--ink); border-color:var(--rule-2); }
+.mr-name{ color:var(--ink); }
+.mr-meta, .mr-total-k{ color:var(--muted); }
+.mr-total-v{ color:var(--ink); }
+
+/* ---------- 按钮与链接 ---------- */
+.btn{ color:var(--ink); border-color:var(--rule-2); background:rgba(255,255,255,.6); }
+.btn:hover{ border-color:var(--ink); background:#fff; }
+.btn.primary{ background:var(--ink); border-color:var(--ink); color:var(--paper); }
+.btn.primary:hover{ background:var(--vermilion); border-color:var(--vermilion); }
+.link-btn{ color:var(--ink-2); }
+.link-btn:hover{ color:var(--vermilion); }
+.icon-btn{ color:var(--muted); border-color:var(--rule); }
+.icon-btn:hover{ color:var(--vermilion); border-color:var(--vermilion); }
+
+/* ---------- 页脚 ---------- */
+.foot{ border-top-color:var(--rule); }
+.foot-main{ color:var(--ink); }
+.foot-line{ color:var(--muted); }
+.refuse li{ color:var(--ink-2); border-bottom-color:var(--rule); }
+
+/* ---------- 手绘贴纸 ---------- */
+.doodle{
+  position:absolute;
+  pointer-events:none;
+  opacity:.5;
+  mix-blend-mode:multiply;
+  transform:rotate(var(--rot,-6deg));
+}
+.doodle svg{ width:100%; height:100%; display:block; }
+.doodle--tape{
+  background:repeating-linear-gradient(135deg, rgba(185,207,211,.6) 0 8px, rgba(185,207,211,.25) 8px 16px);
+  border-left:1px solid rgba(255,255,255,.55);
+  border-right:1px solid rgba(255,255,255,.55);
+  height:22px;
+  opacity:.85;
+  mix-blend-mode:normal;
+  box-shadow:0 1px 3px rgba(70,55,30,.12);
+}
+.doodle--stick{
+  background:rgba(255,255,255,.72);
+  border:1px solid var(--rule);
+  padding:5px 7px;
+  border-radius:2px;
+  box-shadow:var(--shadow-1);
+}
+
+@media (prefers-reduced-motion: reduce){
+  .grain-svg, .m-grain{ display:none; }
+}
+/* ---------- 底层 token 映射：把夜色版的色阶换成纸与墨 ---------- */
+:root{
+  --ink-900:var(--paper);
+  --ink-850:var(--paper-2);
+  --ink-800:var(--paper-2);
+  --ink-700:var(--paper-3);
+  --ink-600:#E3D9C3;
+  --ink-500:#D0C5AC;
+  --ink-400:#BAB097;
+  --bone-100:var(--ink);
+  --bone-200:var(--ink-2);
+  --bone-400:var(--muted);
+  --bone-500:var(--faint);
+  --lu-red-500:#B4553F;
+  --lu-red-400:#C0654D;
+  --lu-red-300:#98422F;
+  --lu-red-700:#8A3A28;
+  --lu-red-900:#6B2C1E;
+  --lu-red-wash:rgba(180,85,63,.09);
+  --amber-300:#9A7420;
+  --amber-200:#B78C2C;
+  --amber-500:#7A5A16;
+  --amber-wash:rgba(211,180,95,.18);
+  --jade-300:#5E7F53;
+  --jade-500:#6E9060;
+  --jade-wash:rgba(110,144,96,.12);
+  --sea-700:#DCE8E5;
+  --sea-600:#B6CDCB;
+  --verdict-100:var(--ink);
+}
+/* 模拟器小地图底色 */
+.dw-map{ background:#FBF6E9; }
+
+
+/* ---------- 对比度修正：文字不再与背景融在一起 ---------- */
+:root{
+  --muted:#6B665C;
+  --faint:#8B8477;
+}
+body{ color:var(--ink); }
+
+/* 首屏：把文字放在一片纸上，照片退到后面 */
+.mood-media{
+  filter:saturate(.78) brightness(.9) contrast(1.06);
+  opacity:1;
+}
+.mood::after{
+  background:
+    linear-gradient(180deg, rgba(251,247,236,.42) 0%, rgba(251,247,236,.18) 38%, rgba(251,247,236,.62) 100%);
+}
+.claim{
+  background:rgba(252,249,241,.92);
+  border:1px solid rgba(35,38,43,.10);
+  box-shadow:0 14px 34px rgba(70,55,30,.16);
+  padding:26px 30px 28px;
+  border-radius:2px;
+  max-width:22ch;
+  color:var(--ink);
+}
+.mood .planner{
+  background:rgba(252,249,241,.92);
+  border:1px solid rgba(35,38,43,.10);
+  box-shadow:0 10px 26px rgba(70,55,30,.13);
+  padding:16px 18px;
+  border-radius:2px;
+  max-width:620px;
+}
+.mood .planner-row .micro,
+.mood .planner-note{ color:var(--muted); }
+.mood .hero-folio{ color:var(--muted); }
+.hero-folio{ letter-spacing:.2em; }
+
+/* 章节标题与正文层级再拉开一点 */
+.chapter-title{ color:var(--ink); }
+.chapter-sub{ color:var(--ink-2); }
+.sec-title{ color:var(--ink); }
+.sec-lead{ color:var(--ink-2); }
+.route-lead{ color:var(--ink-2); }
+.why{ color:var(--muted); }
+.slot-note{ color:var(--ink-2); }
+.micro{ color:var(--muted); }
+.figcap{ color:var(--muted); }
+.era-text, .dw-note{ color:var(--ink-2); }
+.foot-line{ color:var(--muted); }
+.ledger-li{ color:var(--ink-2); }
+.shop-meta dd{ color:var(--ink-2); }
+
+/* 小字在纸上要够清楚 */
+.sticker + .sticker{ opacity:.42; }
+
+
+/* ---------- 时段 / 预算按钮：纸面贴纸 ---------- */
+.slot-btn, .budget-btn{
+  background:rgba(255,255,255,.78);
+  border-color:var(--rule-2);
+  border-left:3px solid var(--rule-2);
+  color:var(--ink-2);
+  box-shadow:var(--shadow-1);
+}
+.slot-btn:hover, .budget-btn:hover{
+  border-color:var(--ink-2);
+  border-left-color:var(--vermilion);
+  color:var(--ink);
+  background:#fff;
+}
+.slot-btn .slot-at, .budget-btn .slot-at{ color:var(--muted); }
+.slot-btn.is-on, .budget-btn.is-on{
+  background:var(--ink);
+  border-color:var(--ink);
+  border-left-color:var(--vermilion);
+  color:var(--paper);
+}
+.slot-btn.is-on .slot-at, .budget-btn.is-on .slot-at{ color:rgba(251,247,236,.72); }
+.planner-note{ color:var(--muted); }
+
+/* ============================================================
+   V4 新增栏目样式：名錄 / 今晚 / 錢 / 山徑 / 拍照 / 一日四頁
+   ============================================================ */
+
+/* ---------- 03 同行卡独立成章 ---------- */
+.cardchapter{ padding:var(--sp-12) 0 0; }
+.cardchapter .cc-inner{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-8);align-items:center;
+  background:linear-gradient(180deg, rgba(252,249,241,.9), rgba(244,238,222,.9));
+  border:1px solid var(--rule-2);border-radius:2px;
+  padding:var(--sp-8);box-shadow:var(--shadow-2);
+}
+.cc-text{ font-size:var(--fs-body-lg);line-height:1.85;color:var(--ink-2);max-width:52ch; }
+.cc-text b{ color:var(--ink);font-weight:600; }
+
+/* ---------- 04 一日四頁 ---------- */
+.daypages{ padding:var(--sp-12) 0 var(--sp-11); }
+.dp-stack{ position:relative;min-height:430px;margin-top:var(--sp-8); }
+.dp-card{
+  position:absolute;inset:0;
+  display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+  gap:var(--sp-8);align-items:start;
+  background:#FEFCF6;border:1px solid var(--rule-2);border-radius:2px;
+  padding:var(--sp-7);box-shadow:var(--shadow-3);
+  transition:transform .55s var(--ease-lux),opacity .45s var(--ease-lux);
+  transform:translateX(0) rotate(0deg);opacity:1;
+}
+.dp-card.is-left{ transform:translateX(-6%) rotate(-1.4deg);opacity:0;pointer-events:none; }
+.dp-card.is-right{ transform:translateX(6%) rotate(1.4deg);opacity:0;pointer-events:none; }
+.dp-card.is-hidden{ transform:translateX(0) scale(.97);opacity:0;pointer-events:none; }
+.dp-media{ margin:0;position:relative; }
+.dp-media img{ width:100%;aspect-ratio:3/2;object-fit:cover;display:block;
+  border:8px solid #FEFCF6;box-shadow:var(--shadow-2);
+  filter:contrast(1.03) saturate(.9) brightness(1.03); }
+.dp-when{
+  position:absolute;left:16px;bottom:12px;
+  font-family:var(--font-mono);font-size:1.5rem;letter-spacing:.02em;
+  color:var(--vermilion);font-variant-numeric:tabular-nums;
+}
+.dp-eyebrow{ font-size:.62rem;letter-spacing:.2em;color:var(--muted);margin:0 0 6px; }
+.dp-title{ font-family:var(--font-display);font-size:var(--fs-h1);line-height:1.16;
+  letter-spacing:-.014em;color:var(--ink);margin:0 0 10px; }
+.dp-text{ font-size:var(--fs-body);line-height:1.8;color:var(--ink-2);margin:0 0 var(--sp-5);max-width:38ch; }
+.dp-open{ list-style:none;margin:0 0 var(--sp-5);display:flex;flex-direction:column;gap:2px; }
+.dp-open li{
+  display:flex;justify-content:space-between;gap:12px;align-items:baseline;
+  padding:7px 0;border-bottom:1px dotted var(--rule);
+  font-family:var(--font-ui);font-size:var(--fs-small);color:var(--ink-2);
+}
+.dp-open li b{ font-family:var(--font-mono);font-weight:400;color:var(--muted); }
+.dp-open li i{ font-style:normal;color:var(--jade-300);font-size:.72rem; }
+.dp-meter{ display:flex;align-items:center;gap:10px; }
+.dp-meter .micro{ color:var(--muted); }
+.dp-nav{ display:flex;align-items:center;gap:var(--sp-5);margin-top:var(--sp-6); }
+.dp-btn{
+  background:rgba(255,255,255,.7);border:1px solid var(--rule-2);border-radius:2px;
+  padding:9px 16px;font-size:var(--fs-small);color:var(--ink-2);cursor:pointer;
+  transition:border-color .2s,color .2s,background .2s;
+}
+.dp-btn:hover{ border-color:var(--ink);color:var(--ink);background:#fff; }
+.dp-dots{ display:flex;gap:9px;flex:1 1 auto;justify-content:center; }
+.dp-dot{ width:9px;height:9px;border-radius:50%;background:rgba(35,38,43,.18);border:0;padding:0;cursor:pointer; }
+.dp-dot.is-on{ background:var(--vermilion); }
+
+/* ---------- 05 街坊名錄 ---------- */
+.ledger-book{ padding:var(--sp-12) 0; }
+.shop-filters{ display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:var(--sp-7) 0 var(--sp-6); }
+.shop-filters button{
+  background:rgba(255,255,255,.7);border:1px solid var(--rule);border-radius:2px;
+  padding:7px 13px;font-size:var(--fs-small);color:var(--ink-2);cursor:pointer;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.shop-filters button.is-on{ background:var(--ink);border-color:var(--ink);color:var(--paper); }
+.shop-grid{ display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:var(--sp-5); }
+.shop-card{
+  background:#FEFCF6;border:1px solid var(--rule);border-radius:2px;
+  padding:var(--sp-5);box-shadow:var(--shadow-1);
+  transition:transform .2s var(--ease-lux),box-shadow .2s,border-color .2s;
+}
+.shop-card:hover{ transform:translateY(-2px);box-shadow:var(--shadow-2);border-color:var(--rule-2); }
+.shop-card h4{ font-family:var(--font-display);font-size:var(--fs-h3);line-height:1.3;margin:0 0 4px;color:var(--ink); }
+.shop-card .sc-kind{ font-size:.68rem;letter-spacing:.12em;color:var(--vermilion); }
+.shop-card .sc-price{ font-family:var(--font-mono);font-size:1.15rem;color:var(--ink);margin:8px 0 2px; }
+.shop-card .sc-meta{ font-size:.72rem;line-height:1.7;color:var(--muted); }
+.shop-card .sc-tag{ font-size:.7rem;color:var(--faint);margin-top:8px;padding-top:8px;border-top:1px dotted var(--rule); }
+
+/* ---------- 06 今晚仲開住 ---------- */
+.open-now{ padding:var(--sp-12) 0; }
+.on-note{ font-size:var(--fs-body-lg);color:var(--ink-2);margin:var(--sp-6) 0 var(--sp-6); }
+.on-list{ display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--sp-5); }
+.on-card{
+  background:#FEFCF6;border:1px solid var(--rule);border-left:3px solid var(--jade-500);
+  border-radius:2px;padding:var(--sp-5);box-shadow:var(--shadow-1);
+}
+.on-card h4{ font-family:var(--font-display);font-size:1.02rem;margin:0 0 4px;color:var(--ink); }
+.on-card p{ font-size:.72rem;line-height:1.7;color:var(--muted);margin:0; }
+.on-card .on-open{ font-size:.68rem;letter-spacing:.1em;color:var(--jade-300); }
+
+/* ---------- 07 錢從哪來 ---------- */
+.money{ padding:var(--sp-12) 0; }
+.mn-row{ display:flex;flex-wrap:wrap;gap:var(--sp-6);margin:var(--sp-7) 0 var(--sp-5); }
+.mn-item{ min-width:120px; }
+.mn-item b{ font-family:var(--font-display);font-size:1.8rem;line-height:1;display:block;color:var(--ink);
+  font-variant-numeric:tabular-nums; }
+.mn-item span{ display:block;margin-top:6px;font-size:.7rem;letter-spacing:.08em;color:var(--muted); }
+.mn-bar{ display:flex;height:34px;border:1px solid var(--rule-2);border-radius:2px;overflow:hidden; }
+.mn-seg{ display:flex;align-items:center;justify-content:center;font-size:.68rem;color:#fff;
+  font-family:var(--font-ui);white-space:nowrap;overflow:hidden; }
+.mn-seg.s1{ background:#B4553F; }
+.mn-seg.s2{ background:#C08A3E; }
+.mn-seg.s3{ background:#7C9B6E; }
+.mn-seg.s4{ background:#8FA6AE; }
+.mn-seg.s5{ background:#A6A08C; }
+.mn-legend{ display:flex;flex-wrap:wrap;gap:var(--sp-5);margin-top:var(--sp-5); }
+.mn-legend span{ font-size:.72rem;color:var(--muted);display:flex;align-items:center;gap:6px; }
+.mn-legend i{ width:10px;height:10px;display:block; }
+.mn-note{ margin-top:var(--sp-6);font-size:var(--fs-body);line-height:1.85;color:var(--ink-2);max-width:56ch; }
+.mn-note b{ color:var(--vermilion-2);font-weight:600; }
+
+/* ---------- 08 山徑檔案 ---------- */
+.trails{ padding:var(--sp-12) 0; }
+.tr-grid{ display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--sp-6);margin-top:var(--sp-7); }
+.tr-card{
+  background:#FEFCF6;border:1px solid var(--rule);border-radius:2px;
+  box-shadow:var(--shadow-1);overflow:hidden;
+}
+.tr-card img{ width:100%;height:170px;object-fit:cover;display:block;filter:contrast(1.03) saturate(.9); }
+.tr-body{ padding:var(--sp-5); }
+.tr-body h4{ font-family:var(--font-display);font-size:1.12rem;margin:0 0 6px;color:var(--ink); }
+.tr-facts{ display:flex;gap:var(--sp-4);flex-wrap:wrap;font-size:.7rem;color:var(--muted);margin-bottom:10px; }
+.tr-facts b{ font-family:var(--font-mono);font-weight:400;color:var(--ink-2); }
+.tr-stops{ list-style:none;margin:0 0 10px;padding:0; }
+.tr-stops li{ font-size:.76rem;line-height:1.7;color:var(--ink-2);padding:5px 0;border-bottom:1px dotted var(--rule); }
+.tr-stops li b{ font-weight:600;color:var(--ink); }
+.tr-tip{ font-size:.72rem;color:var(--faint);line-height:1.7; }
+
+/* ---------- 09 拍照點 ---------- */
+.shots{ padding:var(--sp-12) 0 var(--sp-13); }
+.sh-grid{ display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:var(--sp-6);margin-top:var(--sp-7); }
+.sh-card{
+  background:#FEFCF6;border:1px solid var(--rule);border-radius:2px;
+  box-shadow:var(--shadow-2);padding:var(--sp-4);
+  transition:transform .25s var(--ease-lux);
+}
+.sh-card:nth-child(odd){ transform:rotate(-.6deg); }
+.sh-card:nth-child(even){ transform:rotate(.5deg); }
+.sh-card img{ width:100%;aspect-ratio:4/3;object-fit:cover;display:block;
+  border:7px solid #FEFCF6;box-shadow:var(--shadow-1);filter:contrast(1.03) saturate(.9); }
+.sh-body{ padding:var(--sp-4) 2px 2px; }
+.sh-body h4{ font-family:var(--font-display);font-size:1.04rem;margin:0 0 4px;color:var(--ink); }
+.sh-when{ font-family:var(--font-mono);font-size:.72rem;color:var(--vermilion);margin-bottom:6px; }
+.sh-tip{ font-size:.76rem;line-height:1.75;color:var(--ink-2); }
+
+@media (max-width: 760px){
+  .dp-card{ grid-template-columns:1fr;gap:var(--sp-5);padding:var(--sp-5); }
+  .dp-stack{ min-height:640px; }
+  .cardchapter .cc-inner{ grid-template-columns:1fr; }
+  .mn-row{ gap:var(--sp-5); }
+}
+/* 英文版：粤语人味标签在英文界面不显示，避免中英混排 */
+html[data-lang="en"] .shop-card .sc-tag{ display:none; }
+html[data-lang="en"] .on-card .on-tag{ display:none; }
