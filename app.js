@@ -4,15 +4,10 @@
 var D = window.LINGNAN;
 if (!D) { return; }
 
-/* 照片：倉庫主用 assets-svg/*.svg（內嵌 base64 JPEG），失敗時回退 assets/*.jpg */
+/* 照片：全部來自 assets-svg/*.svg（內嵌 base64 的 JPEG），零外鏈 */
 function photoPath(name) { return 'assets-svg/' + name + '.svg'; }
 function setPhoto(img, name) {
   if (!img) { return; }
-  img.addEventListener('error', function () {
-    if (img.getAttribute('data-photo-fallback') === '1') { img.removeAttribute('src'); return; }
-    img.setAttribute('data-photo-fallback', '1');
-    img.src = 'assets/' + name + '.jpg';
-  });
   img.src = photoPath(name);
 }
 
