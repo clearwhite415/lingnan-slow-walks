@@ -1,0 +1,411 @@
+
+/* ============ V3 追加：版式精修 ============ */
+
+/* 心情墙：末张通栏，消除孤卡 */
+@media (min-width: 768px){
+  .mood-grid > .sticky:nth-child(6){ grid-column: 1 / -1; }
+  .mood-grid > .sticky:nth-child(6) .sticky-inner{ padding-block: var(--sp-5); }
+}
+
+/* 首屏 folio 与顶栏拉开距离 */
+.hero-folio{ margin: 0 0 var(--sp-6); letter-spacing: .22em; }
+@media (max-width: 860px){
+  .hero-folio{ margin-bottom: var(--sp-5); }
+}
+
+/* 数据条：去掉仪表盘网格，改成杂志规格表 */
+.metrics{
+  background: transparent;
+  border: 0;
+  border-top: var(--hair-strong);
+  border-bottom: var(--hair);
+  gap: 0;
+  max-width: 920px;
+  margin-top: var(--sp-7);
+}
+.metric{
+  background: transparent;
+  padding: var(--sp-5) var(--sp-6) var(--sp-5) 0;
+  border-right: var(--hair);
+}
+.metric:last-child{ border-right: 0; }
+.metric:not(:first-child){ padding-left: var(--sp-6); }
+.metric-k{
+  letter-spacing: .16em;
+  color: var(--bone-500);
+}
+.metric-v{
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem);
+  line-height: 1.05;
+  letter-spacing: -.02em;
+  margin-top: 10px;
+  color: var(--bone-100);
+}
+.metric-v small{
+  font-size: var(--fs-small);
+  letter-spacing: .04em;
+  color: var(--bone-400);
+  margin-left: 5px;
+}
+.meter{ margin-top: 12px; gap: 4px; }
+.meter i{ width: 18px; height: 3px; }
+
+/* 站点卡：更克制的分隔，去掉厚重描边 */
+.stops{ border-top: var(--hair); }
+.stop-card{
+  border: 0;
+  border-bottom: var(--hair);
+  border-radius: 0;
+  background: transparent;
+  padding: var(--sp-6) 0;
+}
+.stop-card.is-on{
+  background: linear-gradient(90deg, rgba(232,176,75,.07), rgba(232,176,75,0) 70%);
+  box-shadow: inset 2px 0 0 var(--amber-300);
+  padding-left: var(--sp-5);
+}
+
+/* 地图列下方补一层说明，压住空白 */
+.map-col::after{
+  content: "";
+  display: block;
+  margin-top: var(--sp-7);
+  height: 1px;
+  background: linear-gradient(90deg, rgba(242,237,228,.16), transparent);
+}
+
+/* ============ V3 追加二：抽屉与表单精修 ============ */
+
+/* 算账：红绿不再是饱和色块，改成发丝线 + 极淡底 + 左侧色条 */
+.ledger{ gap: var(--sp-7); }
+.ledger-col{
+  background: transparent;
+  border: 0;
+  border-top: var(--hair);
+  border-left: 2px solid;
+  border-radius: 0;
+  padding: var(--sp-5) 0 var(--sp-5) var(--sp-5);
+}
+.ledger-col.is-delivery{ border-left-color: var(--lu-red-500); }
+.ledger-col.is-walkin{ border-left-color: var(--jade-500); }
+.ledger-h{ letter-spacing: .2em; color: var(--bone-500); }
+.ledger-li{
+  padding: 9px 0;
+  border-bottom: var(--hair);
+  color: var(--bone-400);
+  font-size: var(--fs-small);
+}
+.ledger-li:last-of-type{ border-bottom: 0; }
+.ledger-li b{ color: var(--bone-100); font-family: var(--font-mono); font-size: var(--fs-small); }
+.ledger-total{ border-top: var(--hair-strong); margin-top: var(--sp-4); padding-top: var(--sp-4); }
+.ledger-total b{ font-size: 2.4rem; letter-spacing: -.03em; line-height: 1; }
+
+/* 省下 / 平台拿走 / 省时间：三格不再是表格框 */
+.ledger-stats{
+  background: transparent;
+  border: 0;
+  border-top: var(--hair-strong);
+  border-bottom: var(--hair);
+  gap: 0;
+  margin-top: var(--sp-7);
+}
+.lstat{ padding: var(--sp-5) var(--sp-5) var(--sp-5) 0; border-right: var(--hair); }
+.lstat:last-child{ border-right: 0; }
+.lstat:not(:first-child){ padding-left: var(--sp-5); }
+.lstat-k{ letter-spacing: .16em; color: var(--bone-500); }
+.lstat-v{ font-family: var(--font-display); font-size: clamp(1.8rem, 1.4rem + 1.4vw, 2.6rem); line-height: 1; letter-spacing: -.03em; margin-top: 10px; }
+.lstat-v small{ font-size: var(--fs-small); margin-left: 4px; color: var(--bone-400); }
+
+/* 上传：去掉方框，改成一条发丝线上的表单 */
+.upload{
+  background: transparent;
+  border: 0;
+  border-top: var(--hair-strong);
+  border-radius: 0;
+  padding: var(--sp-8) 0 0;
+  max-width: 720px;
+  margin-top: var(--sp-13);
+}
+.upload-title{ font-size: var(--fs-h1); letter-spacing: -.012em; }
+.upload-note{ color: var(--bone-500); max-width: 54ch; }
+.file-row{
+  border: 0;
+  border-bottom: 1px solid var(--bone-400);
+  border-radius: 0;
+  padding: 10px 2px;
+  min-height: 48px;
+}
+.file-row:hover{ border-bottom-color: var(--amber-300); }
+.field textarea{
+  background: transparent;
+  border: 0;
+  border-bottom: var(--hair-strong);
+  border-radius: 0;
+  padding: 12px 2px;
+  font-size: var(--fs-body-lg);
+}
+.field textarea:focus{ border-bottom-color: var(--amber-300); outline: none; }
+
+/* 首张心情卡：压掉多余高度 */
+.mood-grid > .sticky:first-child{ min-height: 0; }
+.mood-grid > .sticky:first-child .sticky-inner{ padding-block: 0; }
+
+/* 顶栏：加一条极细的底部光带，滚动后才显现 */
+.topbar.is-solid{ box-shadow: 0 1px 0 rgba(232,176,75,.10), 0 18px 40px rgba(0,0,0,.35); }
+
+/* 覆盖红绿底色（需要同等权重） */
+.ledger-col.is-delivery, .ledger-col.is-walkin{ background: transparent; }
+
+/* ============ V3 追加三：首屏电影感 ============ */
+
+/* 背景图：上方透出天空与远山，向下渐隐进墨色，让照片真正参与构图 */
+.mood-media{ opacity: .64; }
+.mood::after{
+  background: linear-gradient(180deg,
+    rgba(14,20,32,.34) 0%,
+    rgba(14,20,32,.58) 42%,
+    rgba(14,20,32,.88) 78%,
+    rgba(14,20,32,.97) 100%);
+}
+
+/* 主标题更敢：上限提到 64px，行高收紧 */
+.claim{
+  font-size: clamp(2.25rem, 1.2rem + 3.2vw, 4rem);
+  line-height: 1.08;
+  letter-spacing: -.028em;
+  max-width: 22ch;
+}
+
+/* 首屏 folio 在亮天空上需要更高对比 */
+.hero-folio{ color: rgba(242,237,228,.72); }
+
+/* ============ V4：一天模拟器（滚动钉住）============ */
+.daywalk{ position: relative; }
+.dw-track{ position: relative; height: 420vh; }
+.daywalk-pin{
+  position: sticky; top: 0;
+  min-height: 100vh; min-height: 100svh;
+  display: flex; align-items: center;
+  padding: 112px 0 72px;
+}
+.dw-stage{
+  display: grid;
+  grid-template-columns: minmax(0,1.15fr) minmax(0,1fr);
+  gap: var(--sp-10);
+  align-items: center;
+  margin-top: var(--sp-8);
+}
+
+.dw-panel{ border-top: var(--hair-strong); padding-top: var(--sp-6); }
+.dw-label{
+  font-family: var(--font-display);
+  font-size: var(--fs-h1);
+  line-height: 1.15;
+  letter-spacing: -.016em;
+  margin: var(--sp-3) 0 var(--sp-4);
+}
+.dw-note{
+  font-size: var(--fs-body-lg);
+  line-height: 1.8;
+  color: var(--bone-200);
+  max-width: 44ch;
+}
+.dw-meter{ display: flex; align-items: center; gap: var(--sp-4); margin-top: var(--sp-6); }
+.dw-meter .micro{ color: var(--bone-500); }
+.dw-shops-label{ margin-top: var(--sp-7); color: var(--bone-500); }
+.dw-shops{ margin-top: var(--sp-3); display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); }
+.dw-shops li{
+  font-family: var(--font-ui);
+  font-size: var(--fs-small);
+  color: var(--bone-200);
+  padding: 6px 0;
+  border-bottom: var(--hair);
+  white-space: nowrap;
+}
+.dw-shops li b{ font-family: var(--font-mono); font-weight: 400; color: var(--bone-500); margin-left: .6em; }
+.dw-shops li.is-shut{ color: var(--bone-500); text-decoration: line-through; text-decoration-color: rgba(242,237,228,.2); }
+
+.dw-bar{ display: grid; grid-template-columns: repeat(4,1fr); gap: 6px; margin-top: var(--sp-9); }
+.dw-bar i{ height: 2px; background: rgba(242,237,228,.14); display: block; transition: background .7s var(--ease-lux); }
+.dw-bar i.is-on{ background: var(--amber-300); }
+
+@media (max-width: 900px){
+  .dw-stage{ grid-template-columns: 1fr; gap: var(--sp-7); }
+  .daywalk-pin{ padding: 88px 0 48px; }
+  .dw-map{ display: none; }
+}
+@media (prefers-reduced-motion: reduce){
+  .dw-path{ animation: none; }
+}
+
+/* ============ V4：四十年时代条 ============ */
+.eras{ padding: var(--sp-13) 0 var(--sp-12); position: relative; }
+.eras::before{
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(242,237,228,.14) 18%, rgba(242,237,228,.14) 82%, transparent);
+}
+.era-strip{
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(300px, 34vw);
+  gap: var(--sp-7);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: var(--sp-6);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(242,237,228,.2) transparent;
+}
+.era{
+  scroll-snap-align: start;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: var(--sp-5);
+}
+.era-media{
+  margin: 0;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border: var(--hair);
+  background: var(--ink-800);
+}
+.era-media img{ width: 100%; height: 100%; object-fit: cover; display: block;
+  filter: contrast(1.04) saturate(.92) brightness(.96); }
+.era-body{ border-top: var(--hair-strong); padding-top: var(--sp-5); }
+.era-year{
+  display: block;
+  font-size: clamp(3rem, 2.2rem + 3.4vw, 5.6rem);
+  line-height: .9;
+  margin-bottom: var(--sp-3);
+}
+.era-title{
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  line-height: 1.35;
+  letter-spacing: -.008em;
+  margin: var(--sp-3) 0 var(--sp-3);
+}
+.era-text{
+  font-size: var(--fs-body);
+  line-height: 1.85;
+  color: var(--bone-200);
+  max-width: 40ch;
+}
+@media (max-width: 767px){
+  .era-strip{ grid-auto-columns: 82vw; gap: var(--sp-5); }
+}
+
+/* ============ V5：模拟器重做 —— 跟住走一日 ============ */
+.dw-stage{
+  display: grid;
+  grid-template-columns: minmax(0,1.3fr) minmax(0,1fr);
+  gap: var(--sp-9);
+  align-items: start;
+  margin-top: var(--sp-8);
+}
+.dw-media{
+  position: relative;
+  margin: 0;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border: var(--hair);
+  background: var(--ink-800);
+}
+.dw-photo{
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.05);
+  transition: opacity 1.1s var(--ease-lux), transform 1.8s var(--ease-lux);
+}
+.dw-photo.is-on{ opacity: 1; transform: scale(1); }
+.dw-media::after{
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 48%;
+  background: linear-gradient(180deg, transparent, rgba(6,9,15,.78));
+  pointer-events: none;
+}
+.dw-time{
+  position: absolute; left: 22px; bottom: 16px; z-index: 2;
+  font-size: clamp(3rem, 2rem + 4.6vw, 5.6rem);
+  color: var(--bone-100);
+  -webkit-text-stroke: 0;
+  line-height: .86;
+}
+.dw-media .figcap{
+  position: absolute; right: 22px; bottom: 20px; z-index: 2;
+  color: rgba(242,237,228,.8);
+}
+.dw-media .figcap b{ color: var(--amber-300); }
+
+.dw-panel{ border-top: var(--hair-strong); padding-top: var(--sp-6); }
+.dw-title{
+  font-family: var(--font-display);
+  font-size: var(--fs-h1);
+  line-height: 1.15;
+  letter-spacing: -.016em;
+  margin: var(--sp-3) 0 var(--sp-4);
+}
+.dw-note{
+  font-size: var(--fs-body-lg);
+  line-height: 1.8;
+  color: var(--bone-200);
+  max-width: 42ch;
+}
+.dw-chip{
+  display: inline-block;
+  margin-top: var(--sp-5);
+  padding: 5px 11px;
+  border: var(--hair);
+  font-family: var(--font-ui);
+  font-size: var(--fs-micro);
+  letter-spacing: .1em;
+  color: var(--bone-400);
+  font-variant-numeric: tabular-nums;
+}
+.dw-map{
+  display: block; width: 100%;
+  margin-top: var(--sp-6);
+  aspect-ratio: 1000 / 700;
+  border: var(--hair);
+  background: rgba(14,20,32,.55);
+}
+.dw-pin{ fill: var(--ink-600); stroke: var(--bone-500); stroke-width: 1.4; transition: fill .6s var(--ease-lux), r .6s var(--ease-lux); }
+.dw-pin.is-on{ fill: var(--amber-300); stroke: var(--amber-300); }
+.dw-pin.is-home{ fill: var(--lu-red-400); stroke: var(--lu-red-400); }
+.dw-pin-label{ font-family: var(--font-ui); font-size: 26px; fill: var(--bone-500); }
+.dw-path{
+  fill: none; stroke: var(--amber-300); stroke-width: 3;
+  stroke-dasharray: 7 7; opacity: .9;
+  animation: dwDash 1.4s linear infinite;
+}
+@keyframes dwDash{ to { stroke-dashoffset: -28; } }
+
+.dw-bar{ display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin-top: var(--sp-8); }
+.dw-bar button{
+  appearance: none; background: none; border: 0; padding: 12px 0 0;
+  cursor: pointer; text-align: left; color: var(--bone-500);
+  font-family: var(--font-ui); font-size: var(--fs-micro); letter-spacing: .1em;
+  font-variant-numeric: tabular-nums;
+  min-height: 44px;
+}
+.dw-bar button i{ display: block; height: 2px; background: rgba(242,237,228,.14); transition: background .7s var(--ease-lux); }
+.dw-bar button span{ display: block; margin-top: 9px; }
+.dw-bar button.is-on{ color: var(--bone-100); }
+.dw-bar button.is-on i{ background: var(--amber-300); }
+.dw-bar button:hover i{ background: rgba(242,237,228,.34); }
+
+@media (max-width: 900px){
+  .dw-stage{ grid-template-columns: 1fr; gap: var(--sp-6); }
+  .daywalk-pin{ padding: 96px 0 56px; }
+}
+@media (prefers-reduced-motion: reduce){
+  .dw-photo{ transition: none; transform: none; }
+  .dw-path{ animation: none; }
+}
+
+/* 移动端：小地图隐藏、钉住区收紧（放在末尾以覆盖主样式的 display:block） */
+@media (max-width: 900px){
+  .dw-map{ display: none; }
+  .daywalk-pin{ padding: 88px 0 48px; }
+  .dw-note{ font-size: var(--fs-body); line-height: 1.7; }
+}
