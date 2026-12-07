@@ -26,7 +26,7 @@
 
 - 纯静态：**零依赖、零构建**。HTML + CSS + 原生 ES6。
 - 字体只用系统栈（Noto Serif SC / Songti SC / Georgia / system-ui），不外链任何字体。
-- 图片全部本地托管（`assets/`），共 19 张。
+- 照片全部本地托管，共 19 张，**零外链**：仓库内 `assets-svg/` 是 19 个内嵌 base64 的 SVG（浏览器直接当图片渲染），`assets/` 是同一批照片的原始 JPG 作回退；页面优先用 SVG，取不到时自动回退 JPG。
 - 数据集中在 `data.js`（`window.LINGNAN`）：地点 POI、路线、店铺、时段、落脚点、山径、拍照点。
 - 样式分四层：`styles.css`（基础）→ `styles-v3*.css`（夜色版交互层）→ `styles-journal.css`（手帐风覆盖层）→ `styles-card.css`（同行卡层）。
 
@@ -73,6 +73,25 @@ git push -u origin main
 
 推送完成后**请立刻到 GitHub → Settings → Developer settings → Personal access tokens 撤销该令牌**。
 
+## 本仓库的 GitHub Pages 发布
+
+仓库：`clearwhite415/lingnan-slow-walks`（公开，main 分支）。仓库内已经放齐站点全部文件：
+`index.html`、`app.js`、`data.js`、5 个 CSS、`README.md`、`.nojekyll`、`assets-svg/`（19 张照片）、
+`assets/`（19 张原始 JPG）、`docs/`、以及部署工作流 `.github/workflows/pages.yml`。
+
+开启 Pages 有两种走法，任选其一：
+
+**走法 1：分支发布（不需要任何 CI）**
+
+1. 仓库 → **Settings → Pages**
+2. **Source** 选 **Deploy from a branch**，Branch 选 `main`，Folder 选 `/ (root)`
+3. 保存后等 1–2 分钟，访问 `https://clearwhite415.github.io/lingnan-slow-walks/`
+
+**走法 2：GitHub Actions（需给 GitHub App「Workflows: 读写」权限）**
+
+工作流会从线上源站拉取 19 张原始 JPG 提交进仓库、开启 Pages（build_type=workflow）并部署。
+权限未开通时，推送 `.github/workflows/*` 会被 GitHub 拒绝（403 Resource not accessible by integration）。
+
 ## 数据来源与声明
 
 请在转发这个站时一并说明：
@@ -94,7 +113,8 @@ styles.css          基础样式
 styles-v3*.css      交互层（地图/胶片条/模拟器/时代条）
 styles-journal.css  手帐风覆盖层（纸/胶带/贴纸/对比度）
 styles-card.css     同行卡层
-assets/             19 张本地图片
+assets/             19 张原始 JPG（回退用）
+assets-svg/         19 个内嵌 base64 的 SVG（站点实际使用）
 docs/               施工说明书
 publish.py/.sh      一键发布到 GitHub Pages
 ```
